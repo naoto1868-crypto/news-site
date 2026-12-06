@@ -273,3 +273,22 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .fs button[aria-pressed="true"] { background: var(--rule-strong); color: var(--paper); }
 .reader .body p.summary { font-weight: 500; color: var(--ink-2); background: var(--surface); border-left: 3px solid var(--navy); padding: 10px 12px; border-radius: 0 6px 6px 0; }
 @media (prefers-color-scheme: dark) { .reader .body p.summary { border-left-color: var(--corp); } }
+
+/* ---------- 上のバー：固定表示にして、iPhone の画面上端も紺色に ---------- */
+:root { --mast-h: 64px; }
+.masthead { position: fixed; top: 0; left: 0; right: 0; }
+.masthead-inner { height: var(--mast-h); box-sizing: border-box; }
+body { padding-top: calc(var(--mast-h) + env(safe-area-inset-top)); }
+.filters { top: calc(var(--mast-h) + env(safe-area-inset-top)); }
+
+/* ---------- 3段の大きさ ---------- */
+.section-label.tier-must { border-top-color: var(--accent); color: var(--accent); }
+.tier-must .story.top { padding: 16px 0 18px; }
+.tier-must .story.top h3 { font-size: 21px; }
+.tier-should .story.second h3 { font-size: 16.5px; }
+.tier-should .story.second p.lede { font-size: 13.5px; }
+.story.small { padding: 10px 0; }
+.story.small h3 { font-size: 15px; font-weight: 500; margin: 3px 0 0; line-height: 1.5; }
+.story.small .meta { font-size: 11px; }
+.badge.deep { background: var(--navy); color: #fff; }
+@media (prefers-color-scheme: dark) { .badge.deep { background: var(--corp); color: #111; } }

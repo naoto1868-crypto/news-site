@@ -277,7 +277,7 @@
     return `<a class="story ${variant} ${isRead(a.id) ? 'read' : ''}" href="#/article/${encodeURIComponent(a.id)}">` +
       meta(a) +
       `<h3>${esc(a.title)}</h3>` +
-      (a.summary && variant !== 'compact' ? `<p class="lede">${esc(a.summary)}</p>` : '') +
+      (a.summary && variant !== 'compact' && variant !== 'small' ? `<p class="lede">${esc(a.summary)}</p>` : '') +
       (flags.length ? `<div class="flags">${flags.join('')}</div>` : '') +
       `</a>`;
   }
@@ -312,48 +312,36 @@
     } else if (!list.length) {
       html += `<div class="empty"><strong>この分野の記事はまだありません</strong>次の更新をお待ちください。</div>`;
     } else {
-      // 直近24時間：①今日の一面（主要紙・NHK・通信社がトップで扱ったもの。点数や偏り制限に関係なく必ず出す）
-      // ②今日の深掘り 1本 ③残りの未読を点数順（分野が偏らないよう並べ替え）
-      const since = Date.now() - 24 * 3600e3;
-      const recent = list.filter((a) => (Date.parse(a.published_at) || 0) >= since);
-      const front = recent.filter((a) => a.front_page)
-        .sort((a, b) => frontCount(b) - frontCount(a) || byScore(a, b));
-      const deep = recent.filter((a) => a.deep_dive && !a.front_page).sort(byScore)[0];
-      const todays = diversify(recent.filter((a) => !a.front_page && a !== deep && !isRead(a.id)).sort(byScore));
-      const others = list.filter((a) => !front.includes(a) && a !== deep && !todays.includes(a));
-      const olderUnread = others.filter((a) => !isRead(a.id)).sort(byScore);
-      const readOnes = others.filter((a) => isRead(a.id));
+      // 未読を3段に分け、記事の大きさで区別する
+      //   絶対に読む（大）／読んだ方がいい（中）／一応知っておく（小・見出しだけ）。読んだ記事は「既読」に移る
+      const unread = list.filter((a) => !isRead(a.id));
+      const readOnes = list.filter((a) => isRead(a.id));
+      const tiers = { must: [], should: [], know: [] };
+      for (const a of unread) tiers[tierOf(a)].push(a);
+      tiers.must.sort((a, b) => (b.deep_dive ? 1 : 0) - (a.deep_dive ? 1 : 0) || frontCount(b) - frontCount(a) || byScore(a, b));
+      tiers.should = diversify(tiers.should.sort(byScore));
+      tiers.know.sort(byScore);
 
-      if (front.length) {
-        html += `<h2 class="section-label">今日の一面 <small>主要紙・NHK がトップで扱ったニュース</small></h2>`;
-        const [f1, ...frest] = front;
-        html += storyHTML(f1, 'top');
-        html += frest.map((a) => storyHTML(a, 'second')).join('');
+      const TIER_INFO = {
+        must: ['絶対に読む', '一面級のニュースと、今日の深掘り', 'top'],
+        should: ['読んだ方がいい', '仕組みや背景が学べるもの', 'second'],
+        know: ['一応知っておく', '見出しだけでも', 'small'],
+      };
+      for (const [key, [label, note, variant]] of Object.entries(TIER_INFO)) {
+        const items = tiers[key];
+        if (!items.length) continue;
+        html += `<h2 class="section-label tier-${key}">${label} <small>${items.length}件・${note}</small></h2>`;
+        html += `<div class="tier tier-${key}">${items.map((a) => storyHTML(a, variant)).join('')}</div>`;
       }
-      if (deep) {
-        html += `<h2 class="section-label">今日の深掘り <small>いちばん学びの多い1本</small></h2>`;
-        html += storyHTML(deep, 'top deep');
-      }
-      if (todays.length) {
-        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度と学びの順</small></h2>`;
-        const [first, ...rest] = todays;
-        html += storyHTML(first, deep || front.length ? 'second' : 'top');
-        const majors = rest.slice(0, 4);
-        const more = rest.slice(4);
-        if (majors.length) html += `<div class="grid2">${majors.map((a) => storyHTML(a, 'second')).join('')}</div>`;
-        if (more.length) html += more.map((a) => storyHTML(a)).join('');
-        html += `<div class="toolbar"><button class="linkbtn" id="markAll">今日の未読 ${todays.length} 件をすべて既読にする</button></div>`;
-      } else if (!deep && !front.length) {
-        html += `<div class="empty"><strong>今日の未読はありません</strong>次の更新（朝7時・夜19時）をお待ちください。</div>`;
-      }
-      if (olderUnread.length) {
-        html += `<h2 class="section-label">それ以前の未読 <small>${olderUnread.length}件</small></h2>` +
-          olderUnread.map((a) => storyHTML(a)).join('');
+      if (unread.length) {
+        html += `<div class="toolbar"><button class="linkbtn" id="markAll">未読 ${unread.length} 件をすべて既読にする</button></div>`;
+      } else {
+        html += `<div class="empty"><strong>未読はありません</strong>次の更新（朝7時・夜19時）をお待ちください。</div>`;
       }
       if (readOnes.length) {
         html += `<h2 class="section-label">既読 <small>${readOnes.length}件</small></h2>` + readOnes.map((a) => storyHTML(a, 'compact')).join('');
       }
-      var markTargets = todays;
+      var markTargets = unread;
     }
     view.innerHTML = html;
 
@@ -379,6 +367,14 @@
     const sources = Math.min((a.sources_checked || []).length, 3) * 0.1;
     const consensus = Math.min(frontCount(a), 5) * 0.3; // 何社がトップ級で扱ったか（主観を減らすための客観材料）
     return imp * 2 + learn * 2.5 + sources + consensus;
+  }
+  // 3段の振り分け（Muse が tier を付けていればそれを優先）
+  function tierOf(a) {
+    if (['must', 'should', 'know'].includes(a.tier)) return a.tier;
+    const imp = lv(a.importance, 3), learn = lv(a.learning, 3);
+    if (a.front_page || a.deep_dive || imp >= 5 || (imp >= 4 && learn >= 5)) return 'must';
+    if (imp >= 4 || learn >= 4 || a.trend) return 'should';
+    return 'know';
   }
   const frontCount = (a) => (Array.isArray(a.front_page_sources) ? a.front_page_sources.length : 0);
   const byScore = (a, b) => score(b) - score(a) || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0);
@@ -409,6 +405,7 @@
   }
   function badges(a) {
     const out = [];
+    if (a.deep_dive) out.push('<span class="badge deep">深掘り</span>');
     if (frontCount(a) >= 2) out.push(`<span class="badge front">${frontCount(a)}社がトップ</span>`);
     if (a.trend) out.push('<span class="badge trend">大きな流れ</span>');
     return out.join('');
@@ -659,7 +656,12 @@
   });
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      // アプリに戻るたびに新しい版がないか確認し、あれば自動で読み直す
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
   }
 
   load();

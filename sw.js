@@ -1,5 +1,5 @@
 // 常にネットワークの最新を使い、つながらないときだけ保存しておいたものを表示する
-const VERSION = 'kn-v13';
+const VERSION = 'kn-v14';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'articles.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon.svg',
