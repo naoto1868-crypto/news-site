@@ -4,6 +4,10 @@
 
   // ---------- 分野の定義 ----------
   const FIELDS = {
+    news: { label: 'ニュース', categories: {
+      domestic: '国内・社会', incident: '事件・事故', disaster: '災害・気象', life: '暮らし・お金',
+      business: '企業・ビジネス', market: 'マーケット', world: '海外', sports: 'スポーツ', culture: '文化・エンタメ',
+    }},
     corporate: { label: '企業法務', categories: {
       ma: 'M&A', corporate: '会社法／資本市場', finreg: '金融規制', tax: '税務',
       insolvency: '倒産・再生', ip: '知財', labor: '労働', antitrust: '独禁法', career: '法曹・キャリア',
@@ -21,6 +25,11 @@
 
   // 既定の媒体リスト（articles.json の "sources" で上書き・追加できる）
   const DEFAULT_SOURCES = [
+    { name: 'NHK', url: 'https://www3.nhk.or.jp/news/' },
+    { name: '共同通信', url: 'https://www.kyodo.co.jp/' },
+    { name: '朝日新聞', url: 'https://www.asahi.com/' },
+    { name: '読売新聞', url: 'https://www.yomiuri.co.jp/' },
+    { name: '毎日新聞', url: 'https://mainichi.jp/' },
     { name: '日本経済新聞', url: 'https://www.nikkei.com/' },
     { name: 'Reuters', url: 'https://jp.reuters.com/' },
     { name: '時事ドットコム', url: 'https://www.jiji.com/' },
@@ -256,7 +265,7 @@
 
   function catBadge(a) {
     const label = CATEGORY_LABEL[a.category] || FIELDS[a.field]?.label || '';
-    return label ? `<span class="cat ${a.field === 'corporate' ? 'corporate' : 'general'}">${esc(label)}</span>` : '';
+    return label ? `<span class="cat ${['corporate', 'news'].includes(a.field) ? a.field : 'general'}">${esc(label)}</span>` : '';
   }
   function meta(a) {
     return `<div class="meta">${catBadge(a)}<span class="source">${esc(a.source || '')}</span>` +
@@ -295,7 +304,7 @@
     const chip = (v, l) => `<button class="chip" data-cat="${v}" aria-pressed="${filter.category === v}">${esc(l)}</button>`;
 
     let html = `<div class="filters">
-      <div class="seg" role="group" aria-label="分野">${segBtn('all', 'すべて')}${segBtn('corporate', '企業法務')}${segBtn('general', '教養')}</div>
+      <div class="seg" role="group" aria-label="分野">${segBtn('all', 'すべて')}${segBtn('news', 'ニュース')}${segBtn('corporate', '企業法務')}${segBtn('general', '教養')}</div>
       ${cats.length ? `<div class="chips">${chip('all', 'すべて')}${cats.map(([k, l]) => chip(k, l)).join('')}</div>` : ''}
     </div>`;
 
@@ -348,16 +357,18 @@
   }
 
   // ---------- 重要度 ----------
-  // Muse が付ける importance（1〜5）を土台に、本人の関心（企業法務）と裏取りの厚さで少し補正した点数
+  // importance（1〜5）は Muse が「社会全体にとっての重要度」で付ける。
+  // サイト側は本人の関心分野を少しだけ上乗せする（最大 +0.6。重要度1段階＝2点なので、段階を逆転させるほどではない）
   const CATEGORY_WEIGHT = {
-    ma: 1.0, corporate: 1.0, finreg: 1.0, antitrust: 0.8, insolvency: 0.8, ip: 0.8, labor: 0.6, tax: 0.6, career: 0.4,
-    economy: 0.6, politics: 0.4, intl: 0.4, tech: 0.4, society: 0.2, energy: 0.2, space: 0, medical: 0.2,
+    ma: 0.6, corporate: 0.6, finreg: 0.6, antitrust: 0.5, insolvency: 0.5, ip: 0.5, labor: 0.4, tax: 0.4, career: 0.3,
+    economy: 0.4, market: 0.4, business: 0.4, politics: 0.3, intl: 0.3, world: 0.3, tech: 0.3, life: 0.3,
+    domestic: 0.2, disaster: 0.2, incident: 0.1, society: 0.2, energy: 0.2, medical: 0.2, space: 0.1, sports: 0, culture: 0,
   };
   function importance(a) {
     const base = Number(a.importance) >= 1 && Number(a.importance) <= 5 ? Number(a.importance) : (a.top ? 4 : 3);
-    const cat = CATEGORY_WEIGHT[a.category] ?? 0.3;
-    const sources = Math.min((a.sources_checked || []).length, 3) * 0.15;
-    return base * 2 + cat + sources + (a.top ? 0.5 : 0);
+    const cat = CATEGORY_WEIGHT[a.category] ?? 0.2;
+    const sources = Math.min((a.sources_checked || []).length, 3) * 0.1;
+    return base * 2 + cat + sources + (a.top ? 0.3 : 0);
   }
   function importanceLabel(a) {
     const n = Number(a.importance);

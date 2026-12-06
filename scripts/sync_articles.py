@@ -15,6 +15,7 @@ DEFAULT_SRC = pathlib.Path.home() / "workspace" / "news-site" / "articles.json"
 DEST = REPO / "articles.json"
 JST = timezone(timedelta(hours=9))
 CATEGORIES = {
+    "news": {"domestic", "incident", "disaster", "life", "business", "market", "world", "sports", "culture"},
     "corporate": {"ma", "corporate", "finreg", "tax", "insolvency", "ip", "labor", "antitrust", "career"},
     "general": {"politics", "economy", "intl", "tech", "society", "energy", "space", "medical"},
 }

@@ -113,6 +113,7 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 }
 .cat.corporate { color: var(--corp); }
 .cat.general { color: var(--gen); }
+.cat.news { color: var(--accent); }
 
 .story { display: block; text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--rule); position: relative; }
 .story h3 { font-family: var(--serif); font-weight: 700; margin: 6px 0 4px; line-height: 1.45; text-wrap: pretty; }
