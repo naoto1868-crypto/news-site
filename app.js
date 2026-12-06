@@ -256,6 +256,8 @@
     markRead(a.id);
     const c = a.commentary || {};
     const body = paragraphs(a.body);
+    // body_type: "full"（全文を表示できる媒体）/ "summary"（有料・規約上、要約＋解説のみ）
+    const showBody = body.length > 0 && a.body_type !== 'summary';
     const checks = (c.checkpoints || []).slice(0, 3);
     const starIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg>';
 
@@ -269,9 +271,12 @@
       </div>
       <div class="body">
         ${a.summary ? `<p><strong>${esc(a.summary)}</strong></p>` : ''}
-        ${body.map((p) => `<p>${esc(p)}</p>`).join('')}
+        ${showBody ? body.map((p) => `<p>${esc(p)}</p>`).join('') : ''}
       </div>
-      ${!body.length ? `<p class="note">本文は媒体の公開ページでお読みください。ここでは要約と解説を表示しています。</p>` : ''}
+      ${!showBody ? `<p class="note">${a.body_type === 'summary'
+        ? 'この媒体は全文を掲載できないため、要約と解説を表示しています。本文は元記事でお読みください。'
+        : '本文は媒体の公開ページでお読みください。ここでは要約と解説を表示しています。'}</p>` : ''}
+      ${a.sources_checked?.length ? `<p class="note">確認した情報源：${a.sources_checked.map((s) => esc(s)).join('、')}</p>` : ''}
       <div class="explain">
         <h3>解説</h3>
         ${c.background ? `<section><h4>背景</h4><p>${esc(c.background)}</p></section>` : ''}

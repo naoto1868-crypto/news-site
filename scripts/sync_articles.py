@@ -5,6 +5,7 @@
   python3 scripts/sync_articles.py            # 検証してコピーだけ
   python3 scripts/sync_articles.py --push     # コピー後に git commit & push（GitHub Pages に反映）
   python3 scripts/sync_articles.py --src PATH # 取り込み元を変える
+  python3 scripts/sync_articles.py --check    # 検証だけ（GitHub Actions が公開前に実行）
 """
 import argparse, json, pathlib, subprocess, sys
 from datetime import datetime, timezone, timedelta
@@ -55,14 +56,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=pathlib.Path, default=DEFAULT_SRC)
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--check", action="store_true", help="検証だけして終了（GitHub Actions 用）")
     args = ap.parse_args()
 
     if not args.src.exists():
         sys.exit(f"取り込み元が見つかりません: {args.src}")
-    data = json.loads(args.src.read_text(encoding="utf-8"))
-    articles, warnings = validate(data)
+    try:
+        data = json.loads(args.src.read_text(encoding="utf-8"))
+        articles, warnings = validate(data)
+    except ValueError as e:  # JSONDecodeError も ValueError
+        sys.exit(f"articles.json に問題があります: {e}")
     for w in warnings:
         print("警告:", w)
+    if args.check:
+        print(f"OK: 記事 {len(articles)} 件")
+        return
 
     if isinstance(data, list):
         data = {"articles": data}
