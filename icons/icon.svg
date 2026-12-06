@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#13294b"/>
+  <g transform="translate(96 118)">
+    <path d="M0 16a16 16 0 0 1 16-16h236a16 16 0 0 1 16 16v244a28 28 0 0 1-28 28H28A28 28 0 0 1 0 260z" fill="#f7f4ec"/>
+    <path d="M268 64h36a16 16 0 0 1 16 16v180a28 28 0 0 1-28 28h-52a28 28 0 0 0 28-28z" fill="#d9d2c1"/>
+    <rect x="28" y="30" width="212" height="34" rx="5" fill="#13294b"/>
+    <rect x="28" y="84" width="96" height="10" rx="5" fill="#9aa3b2"/>
+    <rect x="28" y="108" width="96" height="10" rx="5" fill="#9aa3b2"/>
+    <rect x="28" y="132" width="96" height="10" rx="5" fill="#9aa3b2"/>
+    <rect x="28" y="214" width="212" height="10" rx="5" fill="#9aa3b2"/>
+    <rect x="28" y="238" width="150" height="10" rx="5" fill="#9aa3b2"/>
+    <rect x="140" y="80" width="100" height="112" rx="6" fill="#e8e2d2"/>
+    <polyline points="152,176 178,148 198,162 228,112" fill="none" stroke="#c48a12" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="236,96 236,128 206,106" fill="#c48a12"/>
+  </g>
+</svg>
