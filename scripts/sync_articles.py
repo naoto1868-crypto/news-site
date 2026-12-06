@@ -69,14 +69,18 @@ def main():
     data.setdefault("updated_at", datetime.now(JST).isoformat(timespec="seconds"))
 
     new_text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-    if DEST.exists() and DEST.read_text(encoding="utf-8") == new_text:
-        print("変更なし")
-        return
-    DEST.write_text(new_text, encoding="utf-8")
-    print(f"{len(articles)} 件を取り込みました -> {DEST}")
+    if not (DEST.exists() and DEST.read_text(encoding="utf-8") == new_text):
+        DEST.write_text(new_text, encoding="utf-8")
+    print(f"記事 {len(articles)} 件を確認しました")
 
     if args.push:
         git = lambda *c: subprocess.run(["git", "-C", str(REPO), *c], check=True)
+        changed = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "articles.json"],
+                                 capture_output=True, text=True).stdout.strip()
+        if not changed:
+            print("前回の公開から変更なし")
+            return
+        git("pull", "--rebase", "--autostash", "-q")
         git("add", "articles.json")
         git("commit", "-m", f"articles.json を更新（{len(articles)}件）")
         git("push")

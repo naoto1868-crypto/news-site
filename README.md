@@ -10,13 +10,17 @@
 | `manifest.webmanifest` / `icons/` | ホーム画面用（名前「金融ニュース」、180/192/512） |
 | `sw.js` | オフライン対応（常に最新を取得し、圏外のときは保存分を表示） |
 | `articles.json` | 記事データ。Muse の定期サーチで差し替える |
-| `scripts/sync_articles.py` | `~/workspace/news-site/articles.json` を検証して取り込む |
+| `scripts/sync_articles.py` | articles.json を検証して公開する |
 
 ## 記事データの更新
 
+このリポジトリは `~/workspace/news-site` に置く。Muse がここの `articles.json` を書き換えたら、どこからでも次の1行で公開できる。
+
 ```bash
-python3 scripts/sync_articles.py --push
+python3 ~/workspace/news-site/scripts/sync_articles.py --push
 ```
+
+articles.json を検証し、変更があれば commit & push する（数分で GitHub Pages に反映）。
 
 ## articles.json の形式
 
