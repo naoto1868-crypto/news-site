@@ -271,3 +271,5 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .fs button { border: 0; background: transparent; padding: 6px 10px; font-size: 13px; cursor: pointer; }
 .fs button + button { border-left: 1px solid var(--rule-strong); }
 .fs button[aria-pressed="true"] { background: var(--rule-strong); color: var(--paper); }
+.reader .body p.summary { font-weight: 500; color: var(--ink-2); background: var(--surface); border-left: 3px solid var(--navy); padding: 10px 12px; border-radius: 0 6px 6px 0; }
+@media (prefers-color-scheme: dark) { .reader .body p.summary { border-left-color: var(--corp); } }

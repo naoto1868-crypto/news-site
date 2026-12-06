@@ -578,7 +578,7 @@
       </div>
       ${a.body_type === 'original' && showBody ? `<p class="note">この本文は、元記事と同じ出来事について、公式発表や公開情報をもとに独自に書いた記事です。元記事の文章ではありません。</p>` : ''}
       <div class="body">
-        ${a.summary ? `<p><strong>${esc(a.summary)}</strong></p>` : ''}
+        ${a.summary ? `<p class="summary">${esc(a.summary)}</p>` : ''}
         ${showBody ? body.map((p) => /^■|^【.+】$/.test(p) ? `<h3 class="subhead">${esc(p.replace(/^■\s*/, ''))}</h3>` : `<p>${esc(p)}</p>`).join('') : ''}
       </div>
       ${figuresHTML(a)}
