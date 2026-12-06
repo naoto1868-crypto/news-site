@@ -35,7 +35,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--navy); }
 body {
   margin: 0;
   background: var(--paper);
@@ -228,3 +228,17 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .learn5, .learn4 { color: var(--gen); font-weight: 700; }
 .story.deep { border: 1px solid var(--rule-strong); border-radius: 10px; padding: 16px 16px 18px; margin-top: 10px; background: var(--surface); }
 .story.deep .kicker { color: var(--gen); }
+
+/* ---------- 選び方ページ ---------- */
+.guide-link { display: block; text-decoration: none; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--surface); }
+.guide-link strong { display: block; font-family: var(--serif); font-size: 17px; }
+.guide-link span { font-size: 12px; color: var(--ink-3); }
+.section-label small a { color: inherit; }
+.guide .lead { font-size: 15px; }
+.guide p, .guide li { font-size: 15px; }
+.guide ul.plain { padding-left: 1.2em; margin: 0 0 12px; }
+.guide ul.plain li { margin: 4px 0; }
+.rubric { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 16px; }
+.rubric th, .rubric td { border-bottom: 1px solid var(--rule); padding: 7px 6px; text-align: left; vertical-align: top; }
+.rubric thead th { font-size: 11px; color: var(--ink-3); border-bottom: 1px solid var(--rule-strong); }
+.rubric tbody th { width: 1.6em; font-family: var(--serif); font-size: 16px; color: var(--accent); }

@@ -327,7 +327,7 @@
         html += storyHTML(deep, 'top deep');
       }
       if (todays.length) {
-        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度と学びの順</small></h2>`;
+        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・<a href="#/guide">重要度と学びの順</a></small></h2>`;
         const [first, ...rest] = todays;
         html += storyHTML(first, deep ? 'second' : 'top');
         const majors = rest.slice(0, 4);
@@ -416,11 +416,64 @@
         : `<div class="empty"><strong>お気に入りはまだありません</strong>記事を開いて「お気に入り」を押すと、ここに保存されます。<br>元のデータが入れ替わっても残ります。</div>`);
   }
 
+  // ---------- ニュースの選び方（基準の説明） ----------
+  function renderGuide() {
+    setChrome('sources', true);
+    const row = (n, a, b) => `<tr><th>${n}</th><td>${a}</td><td>${b}</td></tr>`;
+    view.innerHTML = `<article class="reader guide">
+      <h2>ニュースの選び方</h2>
+      <p class="lead">このアプリは「幅広い教養を身につけ、成長するため」のニュースを集めています。記事ごとに2つの物差しで評価し、その合計で並べます。</p>
+
+      <h3 class="subhead">物差し1：社会的な重要度</h3>
+      <p>報道の世界で「ニュースバリュー（報道価値）」と呼ばれる考え方がもとになっています。新聞やテレビが何をトップに置くかを決めるときの、代表的な判断材料は次のとおりです。</p>
+      <ul class="plain">
+        <li><b>影響の広さ</b>：どれだけ多くの人に関係するか</li>
+        <li><b>影響の深さ</b>：命・安全・お金・権利にどれだけ関わるか</li>
+        <li><b>時事性</b>：いま起きている、またはすぐ影響が出るか</li>
+        <li><b>不可逆性</b>：あとから取り返しがつくか</li>
+        <li><b>近さ</b>：日本や自分の生活にどれだけ近いか</li>
+      </ul>
+      <table class="rubric"><thead><tr><th></th><th>基準</th><th>例</th></tr></thead><tbody>
+        ${row('5', '国全体・多くの人の暮らしに、すぐ大きな影響', '大災害、首相交代、戦争・国際危機、日銀の政策変更、増税・年金の制度変更、最高裁の違憲判断')}
+        ${row('4', '広い範囲に影響、数日〜数週間の大きな話題', '主要法案の成立、大企業の経営危機・大型再編、物価・雇用の大きな変化、主要国の首脳会談')}
+        ${row('3', '特定の業界・地域・層に影響、続報を追う価値', '法案提出、企業不祥事・行政処分、当局の指針、上場企業のM&A')}
+        ${row('2', '背景を理解するための解説・分析', '制度解説、業界動向、キャリア')}
+        ${row('1', '話題・周辺情報', 'スポーツ結果、エンタメ、小さな人事')}
+      </tbody></table>
+
+      <h3 class="subhead">物差し2：学びの価値</h3>
+      <p>重要なニュースが、必ずしも学びになるとは限りません（大事故の速報は重要でも、仕組みの理解にはつながりにくい）。そこで、成長につながるかを別に評価します。</p>
+      <ul class="plain">
+        <li><b>構造がわかる</b>：出来事の裏にある経済・政治・法律・技術の仕組みが見える</li>
+        <li><b>長く効く</b>：1年後も使える知識・考え方になる</li>
+        <li><b>ほかとつながる</b>：別の分野やニュースの理解にも役立つ</li>
+      </ul>
+      <table class="rubric"><tbody>
+        ${row('5', '3つすべてを満たす', '利上げが家計・企業・為替に波及する仕組み')}
+        ${row('4', '2つを満たす', '大型M&Aの狙いと業界構造')}
+        ${row('3', '1つを満たす', '制度変更の概要、決算と業界動向')}
+        ${row('2', '事実を知る価値はあるが学びは少ない', '事件・事故の速報、人事')}
+        ${row('1', 'ほぼ学びがない', '芸能、通常のスポーツ結果')}
+      </tbody></table>
+
+      <h3 class="subhead">並べ方</h3>
+      <ul class="plain">
+        <li>点数 ＝ 重要度 × 2 ＋ 学びの価値 × 2.5（学びを少し重く見る）。裏取りした情報源が多い記事はわずかに加点</li>
+        <li>直近24時間の未読を点数順に並べる。読んだ記事は「既読」に移る</li>
+        <li>上位10本では、同じジャンルは2本まで。ニュース・企業法務・教養は最低1本ずつ入れて、幅広さを保つ</li>
+        <li>朝の更新で、いちばん学びの多い1本を「今日の深掘り」として図解つきで載せる</li>
+        <li>1回の更新は15本前後（ニュース約6・教養約5・企業法務約4）。朝7時と夜19時に更新</li>
+      </ul>
+      <p class="note">評価は Muse が記事ごとに付けています。基準を変えたいときは、この基準そのものを直します。</p>
+    </article>`;
+  }
+
   function renderSources() {
     setChrome('sources', false);
     const counts = {};
     data.articles.forEach((a) => { counts[a.source] = (counts[a.source] || 0) + 1; });
-    view.innerHTML = `<h2 class="section-label">媒体</h2><ul class="source-list">` +
+    view.innerHTML = `<a class="guide-link" href="#/guide"><strong>ニュースの選び方</strong><span>どんな基準で記事を選び、並べているか</span></a>` +
+      `<h2 class="section-label">媒体</h2><ul class="source-list">` +
       data.sources.map((s) => `<li><a class="source-row" href="#/source/${encodeURIComponent(s.name)}">
         <span class="name">${esc(s.name)}${s.url ? `<span class="sub">${esc(s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>` : ''}</span>
         <span class="count">${counts[s.name] || 0}件</span>
@@ -593,6 +646,7 @@
     else if (route === 'favorites') renderFavorites();
     else if (route === 'sources') renderSources();
     else if (route === 'source' && p) renderSource(p);
+    else if (route === 'guide') renderGuide();
     else if (route === 'archive' && /^\d{4}-\d{2}$/.test(p)) renderArchive(p);
     else renderFeed();
   }
