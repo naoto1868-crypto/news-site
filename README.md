@@ -54,5 +54,5 @@ articles.json を検証し、変更があれば commit & push する（数分で
 
 ## アイコン
 
-`icons/` は仮のアイコン（紺地に新聞＋チャート矢印）。Muse で作ったアイコンに差し替えるときは、同じファイル名
+`icons/` のアイコン（紺地に新聞＋金色のチャート矢印）。元データは `icons/icon.svg`。差し替えるときは、同じファイル名
 （`apple-touch-icon.png` 180px、`icon-192.png`、`icon-512.png`）で上書きする。
