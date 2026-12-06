@@ -8,7 +8,7 @@
 |---|---|
 | `index.html` / `styles.css` / `app.js` | 画面（フィード／お気に入り／媒体、記事リーダー） |
 | `manifest.webmanifest` / `icons/` | ホーム画面用（名前「金融ニュース」、180/192/512） |
-| `sw.js` | オフライン対応（画面はキャッシュ、articles.json は最新を優先） |
+| `sw.js` | オフライン対応（常に最新を取得し、圏外のときは保存分を表示） |
 | `articles.json` | 記事データ。Muse の定期サーチで差し替える |
 | `scripts/sync_articles.py` | `~/workspace/news-site/articles.json` を検証して取り込む |
 
