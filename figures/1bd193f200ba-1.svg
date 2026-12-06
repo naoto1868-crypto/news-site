@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13294b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a3261c"/></marker></defs>
+<rect x="275" y="30" width="180" height="66" rx="8" fill="#13294b"/>
+<text x="365" y="58" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">ウーバーイーツ</text>
+<text x="365" y="81" text-anchor="middle" font-size="13" fill="#fff">加盟店12万店超</text>
+<rect x="40" y="190" width="170" height="66" rx="8" fill="#2f6b4f"/>
+<text x="125" y="218" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">飲食店</text>
+<text x="125" y="241" text-anchor="middle" font-size="13" fill="#fff">約1万8千店が対象</text>
+<rect x="515" y="190" width="170" height="66" rx="8" fill="#4a4740"/>
+<text x="600" y="218" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">競合宅配業者</text>
+<text x="600" y="241" text-anchor="middle" font-size="13" fill="#fff">他社では割高に</text>
+<rect x="275" y="280" width="180" height="56" rx="8" fill="#fff" stroke="#13294b" stroke-width="2"/>
+<text x="365" y="313" text-anchor="middle" font-size="15" fill="#13294b">消費者（店頭と同価格）</text>
+<line x1="300" y1="96" x2="160" y2="185" stroke="#13294b" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="150" y="130" font-size="13" fill="#13294b">専属契約を条件に</text>
+<text x="150" y="150" font-size="13" fill="#13294b">手数料引下げを提案</text>
+<line x1="210" y1="215" x2="510" y2="215" stroke="#a3261c" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#ag)"/>
+<text x="360" y="202" text-anchor="middle" font-size="13" fill="#a3261c">専属店が増えると競争阻害のおそれ（公取委が聴取）</text>
+<line x1="365" y1="96" x2="365" y2="275" stroke="#2f6b4f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="375" y="190" font-size="13" fill="#2f6b4f">同額化で消費者利益</text>
+</svg>
