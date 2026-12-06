@@ -218,3 +218,9 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .settings .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .token-form { display: flex; gap: 8px; margin-bottom: 8px; }
 .token-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
+
+/* ---------- 重要度 ---------- */
+.imp { font-size: 10px; letter-spacing: .05em; color: var(--ink-3); }
+.imp5, .imp4 { color: var(--accent); font-weight: 700; }
+.story.compact { padding: 10px 0; }
+.story.compact h3 { font-size: 15px; margin: 4px 0 0; }

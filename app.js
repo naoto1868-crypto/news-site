@@ -260,7 +260,7 @@
   }
   function meta(a) {
     return `<div class="meta">${catBadge(a)}<span class="source">${esc(a.source || '')}</span>` +
-      `<time datetime="${esc(a.published_at || '')}">${esc(fmtTime(a.published_at))}</time></div>`;
+      `<time datetime="${esc(a.published_at || '')}">${esc(fmtTime(a.published_at))}</time>${importanceLabel(a)}</div>`;
   }
   function storyHTML(a, variant = '') {
     const flags = [];
@@ -304,21 +304,34 @@
     } else if (!list.length) {
       html += `<div class="empty"><strong>この分野の記事はまだありません</strong>次の更新をお待ちください。</div>`;
     } else {
-      const top = list.find((a) => a.top) || list[0];
-      const rest = list.filter((a) => a !== top);
-      const majors = rest.slice(0, 4);
-      const latest = rest.slice(4);
-      html += storyHTML(top, 'top');
-      if (majors.length) {
-        html += `<h2 class="section-label">主要ニュース</h2><div class="grid2">${majors.map((a) => storyHTML(a, 'second')).join('')}</div>`;
+      // 直近24時間の未読を重要度順に。残り（既読・それ以前）は新しい順
+      const since = Date.now() - 24 * 3600e3;
+      const todays = list.filter((a) => !isRead(a.id) && (Date.parse(a.published_at) || 0) >= since)
+        .sort((a, b) => importance(b) - importance(a) || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
+      const others = list.filter((a) => !todays.includes(a));
+      const olderUnread = others.filter((a) => !isRead(a.id));
+      const readOnes = others.filter((a) => isRead(a.id));
+
+      if (todays.length) {
+        const [top, ...rest] = todays;
+        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度順</small></h2>`;
+        html += storyHTML(top, 'top');
+        const majors = rest.slice(0, 4);
+        const more = rest.slice(4);
+        if (majors.length) html += `<div class="grid2">${majors.map((a) => storyHTML(a, 'second')).join('')}</div>`;
+        if (more.length) html += more.map((a) => storyHTML(a)).join('');
+        html += `<div class="toolbar"><button class="linkbtn" id="markAll">今日の未読 ${todays.length} 件をすべて既読にする</button></div>`;
+      } else {
+        html += `<div class="empty"><strong>今日の未読はありません</strong>次の更新（朝7時・夜19時）をお待ちください。</div>`;
       }
-      if (latest.length) {
-        html += `<h2 class="section-label">新着 <small>${latest.length}件</small></h2>${latest.map((a) => storyHTML(a)).join('')}`;
+      if (olderUnread.length) {
+        html += `<h2 class="section-label">それ以前の未読 <small>${olderUnread.length}件・重要度順</small></h2>` +
+          olderUnread.sort((a, b) => importance(b) - importance(a)).map((a) => storyHTML(a)).join('');
       }
-      const unread = list.filter((a) => !isRead(a.id)).length;
-      if (unread && unread < list.length + 1) {
-        html += `<div class="toolbar"><button class="linkbtn" id="markAll">表示中の ${unread} 件をすべて既読にする</button></div>`;
+      if (readOnes.length) {
+        html += `<h2 class="section-label">既読 <small>${readOnes.length}件</small></h2>` + readOnes.map((a) => storyHTML(a, 'compact')).join('');
       }
+      var markTargets = todays;
     }
     view.innerHTML = html;
 
@@ -331,7 +344,24 @@
       store.set(K.filter, filter); renderFeed();
       b.scrollIntoView?.({ inline: 'center', block: 'nearest' });
     }));
-    $('#markAll', view)?.addEventListener('click', () => { list.forEach((a) => markRead(a.id)); renderFeed(); });
+    $('#markAll', view)?.addEventListener('click', () => { (markTargets || []).forEach((a) => markRead(a.id)); renderFeed(); });
+  }
+
+  // ---------- 重要度 ----------
+  // Muse が付ける importance（1〜5）を土台に、本人の関心（企業法務）と裏取りの厚さで少し補正した点数
+  const CATEGORY_WEIGHT = {
+    ma: 1.0, corporate: 1.0, finreg: 1.0, antitrust: 0.8, insolvency: 0.8, ip: 0.8, labor: 0.6, tax: 0.6, career: 0.4,
+    economy: 0.6, politics: 0.4, intl: 0.4, tech: 0.4, society: 0.2, energy: 0.2, space: 0, medical: 0.2,
+  };
+  function importance(a) {
+    const base = Number(a.importance) >= 1 && Number(a.importance) <= 5 ? Number(a.importance) : (a.top ? 4 : 3);
+    const cat = CATEGORY_WEIGHT[a.category] ?? 0.3;
+    const sources = Math.min((a.sources_checked || []).length, 3) * 0.15;
+    return base * 2 + cat + sources + (a.top ? 0.5 : 0);
+  }
+  function importanceLabel(a) {
+    const n = Number(a.importance);
+    return n >= 1 && n <= 5 ? `<span class="imp imp${n}" title="重要度 ${n}">重要度${'●'.repeat(n)}${'○'.repeat(5 - n)}</span>` : '';
   }
 
   function renderFavorites() {
