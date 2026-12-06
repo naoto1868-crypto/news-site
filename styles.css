@@ -228,3 +228,46 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .learn5, .learn4 { color: var(--gen); font-weight: 700; }
 .story.deep { border: 1px solid var(--rule-strong); border-radius: 10px; padding: 16px 16px 18px; margin-top: 10px; background: var(--surface); }
 .story.deep .kicker { color: var(--gen); }
+
+/* ---------- 読みやすさの調整 ---------- */
+:root { --read-size: 17px; }
+:root[data-fs="s"] { --read-size: 15.5px; }
+:root[data-fs="l"] { --read-size: 19.5px; }
+
+/* 一覧：見出しは控えめに、要約は2行まで */
+.story { padding: 16px 0; }
+.story h3 { font-size: 17px; font-weight: 600; line-height: 1.5; margin: 6px 0 4px; letter-spacing: .01em; }
+.story.second h3 { font-size: 18px; }
+.story.top { padding: 14px 0 18px; }
+.story.top h3 { font-size: 22px; line-height: 1.42; margin: 8px 0 8px; }
+@media (min-width: 640px) { .story.top h3 { font-size: 26px; } }
+.story p.lede { font-size: 14px; line-height: 1.7; -webkit-line-clamp: 2; }
+.story.top p.lede { font-size: 15px; -webkit-line-clamp: 3; }
+.story.read h3 { font-weight: 400; }
+.meta { font-size: 12px; gap: 4px 8px; }
+.badge { font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 3px; line-height: 18px; }
+.badge.front { background: var(--accent); color: #fff; }
+.badge.trend { background: var(--gen); color: #fff; }
+.section-label { margin-top: 22px; padding: 7px 0 6px; font-size: 14px; }
+.section-label small { font-size: 11px; }
+
+/* 記事ページ：本文はゴシック体で、行間と段落間をゆったり */
+.reader { padding-top: 14px; }
+.reader h2 { font-size: 23px; font-weight: 700; line-height: 1.45; margin: 10px 0 10px; }
+.reader .ratings { margin-top: 2px; }
+.reader .body {
+  font-family: var(--sans);
+  font-size: var(--read-size);
+  line-height: 1.9;
+  letter-spacing: .02em;
+  max-width: 40em;
+}
+.reader .body p { margin: 0 0 1.25em; }
+.reader .body p strong { font-weight: 600; }
+.reader .body h3.subhead { font-family: var(--sans); font-size: calc(var(--read-size) + 1px); font-weight: 700; }
+.explain p, .explain ol li { font-size: calc(var(--read-size) - 1.5px); line-height: 1.85; }
+.reader .actions { align-items: center; }
+.fs { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
+.fs button { border: 0; background: transparent; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+.fs button + button { border-left: 1px solid var(--rule-strong); }
+.fs button[aria-pressed="true"] { background: var(--rule-strong); color: var(--paper); }

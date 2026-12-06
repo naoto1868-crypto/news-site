@@ -269,13 +269,12 @@
   }
   function meta(a) {
     return `<div class="meta">${catBadge(a)}<span class="source">${esc(a.source || '')}</span>` +
-      `<time datetime="${esc(a.published_at || '')}">${esc(fmtTime(a.published_at))}</time>${importanceLabel(a)}</div>`;
+      `<time datetime="${esc(a.published_at || '')}">${esc(fmtTime(a.published_at))}</time>${badges(a)}</div>`;
   }
   function storyHTML(a, variant = '') {
     const flags = [];
     if (isFav(a.id)) flags.push('<span class="fav" aria-label="お気に入り">★</span>');
     return `<a class="story ${variant} ${isRead(a.id) ? 'read' : ''}" href="#/article/${encodeURIComponent(a.id)}">` +
-      (variant.includes('deep') ? '<div class="kicker">今日の深掘り</div>' : variant === 'top' ? '<div class="kicker">トップニュース</div>' : '') +
       meta(a) +
       `<h3>${esc(a.title)}</h3>` +
       (a.summary && variant !== 'compact' ? `<p class="lede">${esc(a.summary)}</p>` : '') +
@@ -313,15 +312,24 @@
     } else if (!list.length) {
       html += `<div class="empty"><strong>この分野の記事はまだありません</strong>次の更新をお待ちください。</div>`;
     } else {
-      // 直近24時間：「今日の深掘り」1本 → 未読を「重要度×学びの価値」順（分野が偏らないよう並べ替え）
+      // 直近24時間：①今日の一面（主要紙・NHK・通信社がトップで扱ったもの。点数や偏り制限に関係なく必ず出す）
+      // ②今日の深掘り 1本 ③残りの未読を点数順（分野が偏らないよう並べ替え）
       const since = Date.now() - 24 * 3600e3;
       const recent = list.filter((a) => (Date.parse(a.published_at) || 0) >= since);
-      const deep = recent.filter((a) => a.deep_dive).sort((a, b) => score(b) - score(a))[0];
-      const todays = diversify(recent.filter((a) => a !== deep && !isRead(a.id)).sort(byScore));
-      const others = list.filter((a) => a !== deep && !todays.includes(a));
+      const front = recent.filter((a) => a.front_page)
+        .sort((a, b) => frontCount(b) - frontCount(a) || byScore(a, b));
+      const deep = recent.filter((a) => a.deep_dive && !a.front_page).sort(byScore)[0];
+      const todays = diversify(recent.filter((a) => !a.front_page && a !== deep && !isRead(a.id)).sort(byScore));
+      const others = list.filter((a) => !front.includes(a) && a !== deep && !todays.includes(a));
       const olderUnread = others.filter((a) => !isRead(a.id)).sort(byScore);
       const readOnes = others.filter((a) => isRead(a.id));
 
+      if (front.length) {
+        html += `<h2 class="section-label">今日の一面 <small>主要紙・NHK がトップで扱ったニュース</small></h2>`;
+        const [f1, ...frest] = front;
+        html += storyHTML(f1, 'top');
+        html += frest.map((a) => storyHTML(a, 'second')).join('');
+      }
       if (deep) {
         html += `<h2 class="section-label">今日の深掘り <small>いちばん学びの多い1本</small></h2>`;
         html += storyHTML(deep, 'top deep');
@@ -329,13 +337,13 @@
       if (todays.length) {
         html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度と学びの順</small></h2>`;
         const [first, ...rest] = todays;
-        html += storyHTML(first, deep ? 'second' : 'top');
+        html += storyHTML(first, deep || front.length ? 'second' : 'top');
         const majors = rest.slice(0, 4);
         const more = rest.slice(4);
         if (majors.length) html += `<div class="grid2">${majors.map((a) => storyHTML(a, 'second')).join('')}</div>`;
         if (more.length) html += more.map((a) => storyHTML(a)).join('');
         html += `<div class="toolbar"><button class="linkbtn" id="markAll">今日の未読 ${todays.length} 件をすべて既読にする</button></div>`;
-      } else if (!deep) {
+      } else if (!deep && !front.length) {
         html += `<div class="empty"><strong>今日の未読はありません</strong>次の更新（朝7時・夜19時）をお待ちください。</div>`;
       }
       if (olderUnread.length) {
@@ -369,8 +377,10 @@
     const imp = lv(a.importance, a.top ? 4 : 3);
     const learn = lv(a.learning, 3);
     const sources = Math.min((a.sources_checked || []).length, 3) * 0.1;
-    return imp * 2 + learn * 2.5 + sources;
+    const consensus = Math.min(frontCount(a), 5) * 0.3; // 何社がトップ級で扱ったか（主観を減らすための客観材料）
+    return imp * 2 + learn * 2.5 + sources + consensus;
   }
+  const frontCount = (a) => (Array.isArray(a.front_page_sources) ? a.front_page_sources.length : 0);
   const byScore = (a, b) => score(b) - score(a) || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0);
 
   // 上位10本で偏らないように：同じ category は2本まで、ニュース・企業法務・教養はそれぞれ最低1本
@@ -396,6 +406,12 @@
       }
     }
     return [...top.sort(byScore), ...rest.sort(byScore)];
+  }
+  function badges(a) {
+    const out = [];
+    if (frontCount(a) >= 2) out.push(`<span class="badge front">${frontCount(a)}社がトップ</span>`);
+    if (a.trend) out.push('<span class="badge trend">大きな流れ</span>');
+    return out.join('');
   }
   function dots(n) { return '●'.repeat(n) + '○'.repeat(5 - n); }
   function importanceLabel(a) {
@@ -551,11 +567,13 @@
     const starIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/></svg>';
 
     view.innerHTML = `<article class="reader">
-      <div class="meta">${catBadge(a)}<span class="source">${esc(a.source || '')}</span><time datetime="${esc(a.published_at || '')}">${esc(fmtFull(a.published_at))} 配信</time></div>
+      <div class="meta">${catBadge(a)}<span class="source">${esc(a.source || '')}</span><time datetime="${esc(a.published_at || '')}">${esc(fmtFull(a.published_at))} 配信</time>${badges(a)}</div>
+      <div class="meta ratings">${importanceLabel(a)}</div>
       <h2>${esc(a.title)}</h2>
       ${a.tags?.length ? `<div class="tags">${a.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
       <div class="actions">
         ${a.url ? `<a class="btn primary" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">元記事を読む（${esc(a.source || '外部サイト')}）</a>` : ''}
+        <div class="fs" role="group" aria-label="文字の大きさ">${['s', 'm', 'l'].map((k, i) => `<button data-fs="${k}" aria-pressed="${fontSize() === k}" aria-label="文字${['小', '中', '大'][i]}">${['小', '中', '大'][i]}</button>`).join('')}</div>
         <button class="btn" id="favBtn" aria-pressed="${isFav(a.id)}">${starIcon}<span>${isFav(a.id) ? 'お気に入り済み' : 'お気に入り'}</span></button>
       </div>
       ${a.body_type === 'original' && showBody ? `<p class="note">この本文は、元記事と同じ出来事について、公式発表や公開情報をもとに独自に書いた記事です。元記事の文章ではありません。</p>` : ''}
@@ -577,6 +595,10 @@
       </div>
     </article>`;
 
+    view.querySelectorAll('[data-fs]').forEach((b) => b.addEventListener('click', () => {
+      setFontSize(b.dataset.fs);
+      view.querySelectorAll('[data-fs]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    }));
     $('#favBtn').addEventListener('click', (e) => {
       toggleFav(a);
       const on = isFav(a.id);
@@ -620,6 +642,11 @@
     if (e.key === K.removed) favRemoved = store.get(K.removed, {});
     if (e.key === K.read || e.key === K.fav) render();
   });
+
+  // 文字の大きさ（記事ページ）
+  function fontSize() { return store.get('kn.fontSize.v1', 'm'); }
+  function setFontSize(k) { store.set('kn.fontSize.v1', k); document.documentElement.dataset.fs = k; }
+  document.documentElement.dataset.fs = fontSize();
 
   // 日付
   const now = new Date();

@@ -53,6 +53,8 @@ def validate(data):
                 warnings.append(f"{where}: {key} がありません")
             elif not (isinstance(v, int) and 1 <= v <= 5):
                 warnings.append(f"{where}: {key} は 1〜5 の整数にしてください（{v}）")
+        if a.get("front_page") and len(a.get("front_page_sources") or []) < 1:
+            warnings.append(f"{where}: front_page なのに front_page_sources がありません")
         if a.get("body_type") not in (None, "full", "summary", "original"):
             warnings.append(f"{where}: 未知の body_type '{a.get('body_type')}'")
         for f in a.get("figures") or []:
@@ -64,6 +66,8 @@ def validate(data):
         c = a.get("commentary") or {}
         if len(c.get("checkpoints") or []) != 3:
             warnings.append(f"{where}: 「読むときのチェック」が3点ではありません")
+    if not any(a.get("front_page") for a in articles):
+        warnings.append("今日の一面（front_page）が1本もありません")
     return articles, warnings
 
 
