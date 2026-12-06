@@ -1,40 +1,31 @@
 # Muse 向け：記事データの更新手順
 
-金融ニュース（https://naoto1868-crypto.github.io/news-site/）の記事は、GitHub リポジトリ
-`naoto1868-crypto/news-site` の `articles.json` 1ファイルで管理しています。
-定期サーチのたびに、このファイルを丸ごと新しい内容で上書きしてください。
-上書きすると数分でサイトに反映されます。JSON が壊れているとサイトに記事が表示されなくなるので、書き込む前に必ず JSON として正しいか確認してください。
+金融ニュース（https://naoto1868-crypto.github.io/news-site/）の記事データは、GitHub リポジトリ
+`naoto1868-crypto/news-site`（main ブランチ）に置きます。書き込むと数分でサイトに反映されます。
+JSON が壊れているとサイトに記事が表示されなくなるので、書き込む前に必ず JSON として正しいか確認してください。
 
-## 書き込み方法（GitHub REST API）
+## 更新のタイミング
 
-認証にはユーザーから渡された GitHub トークン（このリポジトリの Contents 読み書き権限のみ）を使います。
+**毎日2回：朝 7:00 と 夜 19:00（日本時間）**。夜の回は、朝の回以降に出た記事を中心に集める。
 
-1. 今のファイルの `sha` を取得する
+## 1回の更新で書き込むファイル
 
-```
-GET https://api.github.com/repos/naoto1868-crypto/news-site/contents/articles.json
-Authorization: Bearer <トークン>
-Accept: application/vnd.github+json
-```
+| ファイル | 中身 | 書き方 |
+|---|---|---|
+| `articles.json` | フィードに出す最新の記事（直近7日分） | 丸ごと上書き。7日より古い記事は外す |
+| `archive/YYYY-MM.json` | その月に出したすべての記事（保存用） | 既存の内容を読み、新しい記事を**追加**して上書き（同じ `id` は新しい内容で置き換え）。記事を消さない |
+| `figures/<記事id>-<番号>.svg` | 図解 | 新規作成。一度作ったら消さない |
 
-応答の `sha` を控える。
+`archive/YYYY-MM.json` の形式は `{"month": "2026-12", "articles": [ ...articles.json と同じ形の記事... ]}`。
+月はその記事の `published_at`（日本時間）で決める。ファイルがまだなければ新しく作る。
 
-2. 新しい内容で上書きする
+## 書き込み方法（GitHub REST API の Contents API）
 
-```
-PUT https://api.github.com/repos/naoto1868-crypto/news-site/contents/articles.json
-Authorization: Bearer <トークン>
-Accept: application/vnd.github+json
+ファイル1つごとに：
 
-{
-  "message": "articles.json を更新",
-  "content": "<新しい articles.json を UTF-8 で Base64 にしたもの>",
-  "sha": "<1で控えた sha>",
-  "branch": "main"
-}
-```
-
-`409` や `422`（sha が古い）が返ったら、1からやり直す。
+1. `GET https://api.github.com/repos/naoto1868-crypto/news-site/contents/<パス>` で今の内容と `sha` を取る（新規ファイルなら 404 になるので sha なし）
+2. `PUT` 同じURLに `{"message": "...", "content": "<UTF-8 を Base64 にしたもの>", "sha": "<1の sha。新規なら省略>", "branch": "main"}`
+3. `409` や `422` が返ったら1からやり直す
 
 ## articles.json の形式
 
@@ -52,9 +43,12 @@ Accept: application/vnd.github+json
       "category": "ma",
       "top": true,
       "summary": "要約（2〜3文）",
-      "body_type": "full",
-      "body": ["本文（段落ごと）。body_type が summary のときは空でよい"],
-      "sources_checked": ["裏取りに使った媒体名（任意）"],
+      "body_type": "original",
+      "body": ["■ 小見出し", "段落", "段落"],
+      "figures": [
+        { "src": "figures/<id>-1.svg", "kind": "relation", "caption": "図の説明", "alt": "図の内容を文章で" }
+      ],
+      "sources_checked": ["裏取り・執筆に使った情報源"],
       "tags": ["任意のキーワード"],
       "commentary": {
         "background": "背景",
@@ -75,17 +69,46 @@ Accept: application/vnd.github+json
 - `field: "corporate"`（企業法務）：`ma`（M&A）、`corporate`（会社法／資本市場）、`finreg`（金融規制）、`tax`（税務）、`insolvency`（倒産・再生）、`ip`（知財）、`labor`（労働）、`antitrust`（独禁法）、`career`（法曹・キャリア）
 - `field: "general"`（教養）：`politics`（政治・行政）、`economy`（経済全体）、`intl`（国際情勢）、`tech`（テクノロジー）、`society`（社会・人口）、`energy`（環境・エネルギー）、`space`（科学・宇宙）、`medical`（科学・医療）
 
-### 本文の扱い（body_type）
-- `"full"`：本文を取得・掲載できる媒体。取得した本文を `body` に入れると、アプリ内で本文を表示する。
-- `"summary"`：有料記事（日経など）や規約上全文を転載できない媒体。`body` は入れず、`summary` と `commentary` だけを書く。アプリは「要約と解説」表示に切り替え、元記事へのリンクを出す。
+## 本文の扱い（body_type）
 
-### 要約の作法
-- 見出しだけで要約しない。本文を読んでから書く。
+- `"full"`：本文を取得・掲載できる媒体。取得した本文を `body` に入れる。
+- `"original"`：**有料記事（日経など）や全文を転載できない媒体の記事**。元記事と同じ出来事について、Muse が独自に書いた詳しい記事を `body` に入れる。アプリは「独自に書いた記事です」と表示する。
+- `"summary"`：独自記事を書くだけの情報が集まらなかったとき。`body` は入れず、要約と解説だけにする。
+
+### 独自記事（original）の書き方 — 本人の要望：「内容は元記事と同じにする」
+
+- **扱う事実は元記事と同じ範囲をすべて押さえる**：誰が・何を・いつ・どこで・金額や比率などの数字・経緯・関係者の公式な発言・今後の予定。読者が元記事を読まなくても、同じ情報が得られるようにする。
+- **事実は一次情報と無料の公開情報から集める**：会社の適時開示・プレスリリース、官公庁の発表・資料、裁判所の公開情報、無料で読める他の報道（Reuters、時事、NHK など）。使った情報源はすべて `sources_checked` に入れる。
+- **元記事の文章・構成・独自の分析はまねない**（著作権のため）：文を言い換えて並べ直すのではなく、集めた事実から Muse が自分の構成で書く。元記事の記者の分析・評価・独自取材（「関係者によると」など）は、他の公開情報で確認できない限り書かない。
+- 小見出しは段落を「■ 」で始める（アプリで小見出しとして表示される）。
+- 確認できなかった事実は書かない。推測で補わない。
+
+## 図解（figures）
+
+記事の理解に役立つときは図解を付ける。特に次の場合は必ず付ける：
+
+- M&A・訴訟・規制など **関係者が3者以上** → 相関図（`kind: "relation"`）
+- 手続や出来事が **時間順に進む** → 時系列（`kind: "timeline"`）
+- 制度や取引の **流れ** → 流れ図（`kind: "flow"`）
+- 数字の推移・比較 → グラフ（`kind: "chart"`）
+- 組織・資本関係 → 構造図（`kind: "structure"`）
+
+作り方：
+- 形式は **SVG**（軽くて拡大しても崩れない）。`viewBox` を指定し、横幅 720 程度を基準にする。
+- 背景は白（`<rect width="100%" height="100%" fill="#fff"/>`）。文字は日本語フォント（`font-family="Hiragino Sans, Noto Sans JP, sans-serif"`）、13px 以上。
+- 色は紺 `#13294b`、緑 `#2f6b4f`、赤 `#a3261c`、灰 `#4a4740` を基本にする。
+- `<script>`・外部画像・外部フォントは使わない。
+- ファイル名は `figures/<記事id>-<番号>.svg`。`alt` には図の内容を文章で書く。
+
+## 要約の作法
+
+- 見出しだけで要約しない。本文や一次情報を読んでから書く。
 - 同じニュースは複数のソースで裏を取る（使った媒体を `sources_checked` に入れる）。
 - 読めていないものは要約しない。推測で補わない。
 
-### その他
+## その他
+
 - `top: true` はその回のトップニュース1本だけに付ける。
 - `commentary.checkpoints` は必ず3点。
-- `id` は記事ごとに固定する（既読・お気に入りの判定に使うため、毎回変えない）。
+- `id` は記事ごとに固定する（既読・お気に入り・保存の判定に使うため、毎回変えない）。
 - 媒体名は「日本経済新聞」「Reuters」「時事ドットコム」「弁護士ドットコム」「BUSINESS LAWYERS」「東洋経済オンライン」「ダイヤモンド・オンライン」の表記に揃える。

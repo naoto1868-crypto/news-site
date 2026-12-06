@@ -204,3 +204,17 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 
 .toolbar { display: flex; justify-content: flex-end; padding-top: 10px; }
 .linkbtn { border: 0; background: none; color: var(--ink-3); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+
+/* ---------- 図解・設定 ---------- */
+.figures { margin: 8px 0 4px; display: grid; gap: 18px; }
+.figures figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
+.figures img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; }
+.figures figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.reader .body h3.subhead { font-family: var(--serif); font-size: 18px; margin: 1.4em 0 .5em; padding-left: 10px; border-left: 4px solid var(--navy); }
+@media (prefers-color-scheme: dark) { .reader .body h3.subhead { border-left-color: var(--corp); } }
+.settings { padding: 12px 0 8px; font-size: 14px; }
+.settings p { margin: 0 0 10px; }
+.settings .muted { color: var(--ink-3); font-size: 12px; min-height: 1em; }
+.settings .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.token-form { display: flex; gap: 8px; margin-bottom: 8px; }
+.token-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }

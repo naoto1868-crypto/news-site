@@ -46,6 +46,14 @@ def validate(data):
             warnings.append(f"{where}: 未知の field '{field}'")
         if cat and not any(cat in v for v in CATEGORIES.values()):
             warnings.append(f"{where}: 未知の category '{cat}'")
+        if a.get("body_type") not in (None, "full", "summary", "original"):
+            warnings.append(f"{where}: 未知の body_type '{a.get('body_type')}'")
+        for f in a.get("figures") or []:
+            src = (f or {}).get("src", "")
+            if not (src.startswith("figures/") or src.startswith("https://")):
+                warnings.append(f"{where}: 図解の src が figures/ でも https:// でもありません（{src}）")
+            elif src.startswith("figures/") and not (REPO / src).exists():
+                warnings.append(f"{where}: 図解ファイルがありません（{src}）")
         c = a.get("commentary") or {}
         if len(c.get("checkpoints") or []) != 3:
             warnings.append(f"{where}: 「読むときのチェック」が3点ではありません")
