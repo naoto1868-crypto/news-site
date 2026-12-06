@@ -47,6 +47,12 @@ def validate(data):
             warnings.append(f"{where}: 未知の field '{field}'")
         if cat and not any(cat in v for v in CATEGORIES.values()):
             warnings.append(f"{where}: 未知の category '{cat}'")
+        for key in ("importance", "learning"):
+            v = a.get(key)
+            if v is None:
+                warnings.append(f"{where}: {key} がありません")
+            elif not (isinstance(v, int) and 1 <= v <= 5):
+                warnings.append(f"{where}: {key} は 1〜5 の整数にしてください（{v}）")
         if a.get("body_type") not in (None, "full", "summary", "original"):
             warnings.append(f"{where}: 未知の body_type '{a.get('body_type')}'")
         for f in a.get("figures") or []:

@@ -275,7 +275,7 @@
     const flags = [];
     if (isFav(a.id)) flags.push('<span class="fav" aria-label="お気に入り">★</span>');
     return `<a class="story ${variant} ${isRead(a.id) ? 'read' : ''}" href="#/article/${encodeURIComponent(a.id)}">` +
-      (variant === 'top' ? '<div class="kicker">トップニュース</div>' : '') +
+      (variant.includes('deep') ? '<div class="kicker">今日の深掘り</div>' : variant === 'top' ? '<div class="kicker">トップニュース</div>' : '') +
       meta(a) +
       `<h3>${esc(a.title)}</h3>` +
       (a.summary && variant !== 'compact' ? `<p class="lede">${esc(a.summary)}</p>` : '') +
@@ -313,29 +313,34 @@
     } else if (!list.length) {
       html += `<div class="empty"><strong>この分野の記事はまだありません</strong>次の更新をお待ちください。</div>`;
     } else {
-      // 直近24時間の未読を重要度順に。残り（既読・それ以前）は新しい順
+      // 直近24時間：「今日の深掘り」1本 → 未読を「重要度×学びの価値」順（分野が偏らないよう並べ替え）
       const since = Date.now() - 24 * 3600e3;
-      const todays = list.filter((a) => !isRead(a.id) && (Date.parse(a.published_at) || 0) >= since)
-        .sort((a, b) => importance(b) - importance(a) || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
-      const others = list.filter((a) => !todays.includes(a));
-      const olderUnread = others.filter((a) => !isRead(a.id));
+      const recent = list.filter((a) => (Date.parse(a.published_at) || 0) >= since);
+      const deep = recent.filter((a) => a.deep_dive).sort((a, b) => score(b) - score(a))[0];
+      const todays = diversify(recent.filter((a) => a !== deep && !isRead(a.id)).sort(byScore));
+      const others = list.filter((a) => a !== deep && !todays.includes(a));
+      const olderUnread = others.filter((a) => !isRead(a.id)).sort(byScore);
       const readOnes = others.filter((a) => isRead(a.id));
 
+      if (deep) {
+        html += `<h2 class="section-label">今日の深掘り <small>いちばん学びの多い1本</small></h2>`;
+        html += storyHTML(deep, 'top deep');
+      }
       if (todays.length) {
-        const [top, ...rest] = todays;
-        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度順</small></h2>`;
-        html += storyHTML(top, 'top');
+        html += `<h2 class="section-label">今日の未読 <small>${todays.length}件・重要度と学びの順</small></h2>`;
+        const [first, ...rest] = todays;
+        html += storyHTML(first, deep ? 'second' : 'top');
         const majors = rest.slice(0, 4);
         const more = rest.slice(4);
         if (majors.length) html += `<div class="grid2">${majors.map((a) => storyHTML(a, 'second')).join('')}</div>`;
         if (more.length) html += more.map((a) => storyHTML(a)).join('');
         html += `<div class="toolbar"><button class="linkbtn" id="markAll">今日の未読 ${todays.length} 件をすべて既読にする</button></div>`;
-      } else {
+      } else if (!deep) {
         html += `<div class="empty"><strong>今日の未読はありません</strong>次の更新（朝7時・夜19時）をお待ちください。</div>`;
       }
       if (olderUnread.length) {
-        html += `<h2 class="section-label">それ以前の未読 <small>${olderUnread.length}件・重要度順</small></h2>` +
-          olderUnread.sort((a, b) => importance(b) - importance(a)).map((a) => storyHTML(a)).join('');
+        html += `<h2 class="section-label">それ以前の未読 <small>${olderUnread.length}件</small></h2>` +
+          olderUnread.map((a) => storyHTML(a)).join('');
       }
       if (readOnes.length) {
         html += `<h2 class="section-label">既読 <small>${readOnes.length}件</small></h2>` + readOnes.map((a) => storyHTML(a, 'compact')).join('');
@@ -356,23 +361,49 @@
     $('#markAll', view)?.addEventListener('click', () => { (markTargets || []).forEach((a) => markRead(a.id)); renderFeed(); });
   }
 
-  // ---------- 重要度 ----------
-  // importance（1〜5）は Muse が「社会全体にとっての重要度」で付ける。
-  // サイト側は本人の関心分野を少しだけ上乗せする（最大 +0.6。重要度1段階＝2点なので、段階を逆転させるほどではない）
-  const CATEGORY_WEIGHT = {
-    ma: 0.6, corporate: 0.6, finreg: 0.6, antitrust: 0.5, insolvency: 0.5, ip: 0.5, labor: 0.4, tax: 0.4, career: 0.3,
-    economy: 0.4, market: 0.4, business: 0.4, politics: 0.3, intl: 0.3, world: 0.3, tech: 0.3, life: 0.3,
-    domestic: 0.2, disaster: 0.2, incident: 0.1, society: 0.2, energy: 0.2, medical: 0.2, space: 0.1, sports: 0, culture: 0,
-  };
-  function importance(a) {
-    const base = Number(a.importance) >= 1 && Number(a.importance) <= 5 ? Number(a.importance) : (a.top ? 4 : 3);
-    const cat = CATEGORY_WEIGHT[a.category] ?? 0.2;
+  // ---------- 並べ方：重要度 × 学びの価値 ----------
+  // importance（1〜5）＝社会全体にとっての重要度、learning（1〜5）＝本人の成長・教養にとっての学びの価値。どちらも Muse が付ける。
+  // 目的は「成長のための幅広い教養」なので、学びの価値を少し重く見る。分野による好みの補正はしない（幅広さを優先）。
+  const lv = (v, d) => (Number(v) >= 1 && Number(v) <= 5 ? Number(v) : d);
+  function score(a) {
+    const imp = lv(a.importance, a.top ? 4 : 3);
+    const learn = lv(a.learning, 3);
     const sources = Math.min((a.sources_checked || []).length, 3) * 0.1;
-    return base * 2 + cat + sources + (a.top ? 0.3 : 0);
+    return imp * 2 + learn * 2.5 + sources;
   }
+  const byScore = (a, b) => score(b) - score(a) || (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0);
+
+  // 上位10本で偏らないように：同じ category は2本まで、ニュース・企業法務・教養はそれぞれ最低1本
+  function diversify(sorted) {
+    const TOP = 10, PER_CAT = 2;
+    const top = [], rest = [], perCat = {};
+    for (const a of sorted) {
+      const k = a.category || a.field;
+      if (top.length < TOP && (perCat[k] || 0) < PER_CAT) { top.push(a); perCat[k] = (perCat[k] || 0) + 1; }
+      else rest.push(a);
+    }
+    for (const f of Object.keys(FIELDS)) {
+      if (top.length < TOP || top.some((a) => a.field === f)) continue;
+      const i = rest.findIndex((a) => a.field === f);
+      if (i < 0) continue;
+      // 一番点の低い、他分野が2本以上ある記事と入れ替える
+      for (let j = top.length - 1; j >= 0; j--) {
+        if (top.filter((x) => x.field === top[j].field).length > 1) {
+          rest.push(top[j]);
+          top[j] = rest.splice(i, 1)[0];
+          break;
+        }
+      }
+    }
+    return [...top.sort(byScore), ...rest.sort(byScore)];
+  }
+  function dots(n) { return '●'.repeat(n) + '○'.repeat(5 - n); }
   function importanceLabel(a) {
-    const n = Number(a.importance);
-    return n >= 1 && n <= 5 ? `<span class="imp imp${n}" title="重要度 ${n}">重要度${'●'.repeat(n)}${'○'.repeat(5 - n)}</span>` : '';
+    const i = Number(a.importance), l = Number(a.learning);
+    const parts = [];
+    if (i >= 1 && i <= 5) parts.push(`<span class="imp imp${i}" title="社会的な重要度 ${i}">重要${dots(i)}</span>`);
+    if (l >= 1 && l <= 5) parts.push(`<span class="imp learn${l}" title="学びの価値 ${l}">学び${dots(l)}</span>`);
+    return parts.join('');
   }
 
   function renderFavorites() {

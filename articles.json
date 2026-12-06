@@ -42,7 +42,9 @@
           "alt": "買収提案者、対象会社、特別委員会、株主、経産省の関係を示す図"
         }
       ],
-      "importance": 5
+      "importance": 5,
+      "learning": 5,
+      "deep_dive": false
     },
     {
       "id": "sample-002",
@@ -69,7 +71,9 @@
         "why_it_matters": "金融規制は業法の組み合わせで理解するのが基本です。規制の「移し替え」は、各法の目的の違いを学ぶ良い例になります。"
       },
       "body_type": "full",
-      "importance": 4
+      "importance": 4,
+      "learning": 4,
+      "deep_dive": false
     },
     {
       "id": "sample-003",
@@ -91,7 +95,9 @@
         "why_it_matters": "独禁法・下請法は企業の日常取引に直結し、法務部の相談件数が多い分野です。"
       },
       "body_type": "full",
-      "importance": 4
+      "importance": 4,
+      "learning": 3,
+      "deep_dive": false
     },
     {
       "id": "sample-004",
@@ -113,7 +119,9 @@
         "why_it_matters": "倒産法は債権回収・取引先管理の実務で必ず出てきます。ニュースで手続の流れを押さえると理解が進みます。"
       },
       "body_type": "full",
-      "importance": 3
+      "importance": 3,
+      "learning": 3,
+      "deep_dive": false
     },
     {
       "id": "sample-005",
@@ -135,7 +143,9 @@
         "why_it_matters": "進路を考えるうえで、法曹の働き方の変化を早めに知っておく価値があります。"
       },
       "body_type": "full",
-      "importance": 2
+      "importance": 2,
+      "learning": 2,
+      "deep_dive": false
     },
     {
       "id": "sample-006",
@@ -157,7 +167,9 @@
         "why_it_matters": "金利は企業の資金調達やM&Aの採算に直結し、企業法務のニュースを読む前提知識になります。"
       },
       "body_type": "full",
-      "importance": 4
+      "importance": 4,
+      "learning": 5,
+      "deep_dive": true
     },
     {
       "id": "sample-007",
@@ -179,7 +191,9 @@
         "why_it_matters": "AI関連の知財相談は急増しており、条文解釈がまだ固まっていない、追いかける価値の高い分野です。"
       },
       "body_type": "full",
-      "importance": 3
+      "importance": 3,
+      "learning": 5,
+      "deep_dive": false
     },
     {
       "id": "sample-008",
@@ -201,7 +215,9 @@
         "why_it_matters": "宇宙ビジネスは新しい法分野であり、国際法と国内法の両方が関わる教養として押さえておく価値があります。"
       },
       "body_type": "full",
-      "importance": 2
+      "importance": 2,
+      "learning": 3,
+      "deep_dive": false
     }
   ]
 }

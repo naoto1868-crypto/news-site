@@ -225,3 +225,6 @@ main { outline: none; max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 .imp5, .imp4 { color: var(--accent); font-weight: 700; }
 .story.compact { padding: 10px 0; }
 .story.compact h3 { font-size: 15px; margin: 4px 0 0; }
+.learn5, .learn4 { color: var(--gen); font-weight: 700; }
+.story.deep { border: 1px solid var(--rule-strong); border-radius: 10px; padding: 16px 16px 18px; margin-top: 10px; background: var(--surface); }
+.story.deep .kicker { color: var(--gen); }
