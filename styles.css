@@ -35,7 +35,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--navy); }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
 body {
   margin: 0;
   background: var(--paper);
@@ -292,3 +292,17 @@ body { padding-top: calc(var(--mast-h) + env(safe-area-inset-top)); }
 .story.small .meta { font-size: 11px; }
 .badge.deep { background: var(--navy); color: #fff; }
 @media (prefers-color-scheme: dark) { .badge.deep { background: var(--corp); color: #111; } }
+
+/* ---------- 上のバー：紙の色に（iPhone の上端のぼかしと背景をなじませる） ---------- */
+.masthead {
+  background: var(--paper);
+  color: var(--navy);
+  border-bottom: 3px double var(--rule-strong);
+}
+.brand-title { color: var(--navy); }
+.brand-date, .updated { color: var(--ink-3); opacity: 1; }
+.back-btn { background: transparent; color: var(--navy); border: 1px solid var(--rule); }
+@media (prefers-color-scheme: dark) {
+  .masthead, .brand-title, .back-btn { color: var(--ink); }
+}
+.filters { border-bottom: 1px solid var(--rule); }
