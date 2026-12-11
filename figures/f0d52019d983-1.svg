@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" font-size="19" font-weight="bold" fill="#13294b" text-anchor="middle">防衛費5年総額：現行計画から66.3兆円へ</text>
+<rect x="60" y="90" width="180" height="90" rx="10" fill="#4a4740"/>
+<text x="150.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">現行計画</text>
+<text x="150.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">43兆円程度</text>
+<rect x="270" y="90" width="180" height="90" rx="10" fill="#13294b"/>
+<text x="360.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">次期5年</text>
+<text x="360.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">66.3兆円</text>
+<rect x="480" y="90" width="180" height="90" rx="10" fill="#a3261c"/>
+<text x="570.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">関連費込み</text>
+<text x="570.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">約90兆円</text>
+<rect x="160" y="240" width="400" height="80" rx="10" fill="#2f6b4f"/>
+<text x="360.0" y="275.0" font-size="15" fill="#fff" text-anchor="middle">追加財源0.9兆円は法人課税含め</text>
+<text x="360.0" y="297.0" font-size="15" fill="#fff" text-anchor="middle">2027年末に方針決定へ</text>
+<text x="360" y="392" font-size="13" fill="#4a4740" text-anchor="middle">首相表明ベース。財源の内訳と関連費の範囲が今後の焦点。</text></svg>
