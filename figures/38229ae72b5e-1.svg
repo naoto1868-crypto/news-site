@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" font-size="19" font-weight="bold" fill="#13294b" text-anchor="middle">東電HD株式非公開化案の骨格</text>
+<rect x="60" y="90" width="180" height="90" rx="10" fill="#13294b"/>
+<text x="150.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">国</text>
+<text x="150.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">過半を保持</text>
+<rect x="270" y="90" width="180" height="90" rx="10" fill="#2f6b4f"/>
+<text x="360.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">外部資本</text>
+<text x="360.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">導入を検討</text>
+<rect x="480" y="90" width="180" height="90" rx="10" fill="#a3261c"/>
+<text x="570.0" y="130.0" font-size="15" fill="#fff" text-anchor="middle">原発事業</text>
+<text x="570.0" y="152.0" font-size="15" fill="#fff" text-anchor="middle">HDに集約</text>
+<rect x="160" y="240" width="400" height="80" rx="10" fill="#4a4740"/>
+<text x="360.0" y="275.0" font-size="15" fill="#fff" text-anchor="middle">東京電力ホールディングス</text>
+<text x="360.0" y="297.0" font-size="15" fill="#fff" text-anchor="middle">非公開化案（検討段階）</text>
+<text x="360" y="392" font-size="13" fill="#4a4740" text-anchor="middle">株主構成・賠償負担・電力供給体制への影響が論点。</text></svg>
