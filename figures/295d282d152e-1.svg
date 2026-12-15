@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect x="0" y="0" width="720" height="460" fill="#ffffff"/>
+<text x="360" y="42" text-anchor="middle" font-size="21" font-weight="bold" fill="#13294b">食料品の消費税減税と支援金の仕組み</text>
+<text x="360" y="68" text-anchor="middle" font-size="14" fill="#4a4740">2027年4月から2年間（2029年3月末まで）</text>
+<rect x="60" y="100" width="260" height="110" rx="10" fill="#ffffff" stroke="#13294b" stroke-width="2"/>
+<text x="190" y="132" text-anchor="middle" font-size="17" font-weight="bold" fill="#13294b">減税</text>
+<text x="190" y="160" text-anchor="middle" font-size="15" fill="#4a4740">食料品の税率 8% → 1%</text>
+<text x="190" y="186" text-anchor="middle" font-size="13" fill="#4a4740">酒類・外食は対象外</text>
+<rect x="400" y="100" width="260" height="110" rx="10" fill="#ffffff" stroke="#2f6b4f" stroke-width="2"/>
+<text x="530" y="132" text-anchor="middle" font-size="17" font-weight="bold" fill="#2f6b4f">給付</text>
+<text x="530" y="160" text-anchor="middle" font-size="15" fill="#4a4740">就業者負担軽減支援金</text>
+<text x="530" y="186" text-anchor="middle" font-size="13" fill="#4a4740">残る1%分相当・年約6000億円</text>
+<path d="M190 210 L190 260 L330 260" fill="none" stroke="#13294b" stroke-width="2"/>
+<path d="M530 210 L530 260 L390 260" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+<path d="M360 260 L360 292" fill="none" stroke="#4a4740" stroke-width="2"/>
+<polygon points="360,302 352,288 368,288" fill="#4a4740"/>
+<rect x="185" y="306" width="350" height="62" rx="10" fill="#13294b"/>
+<text x="360" y="344" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">合わせて「実質ゼロ」を目指す</text>
+<text x="360" y="402" text-anchor="middle" font-size="14" fill="#a3261c">税収減は年4.3兆円、支援金と合わせ財源は年5兆円規模</text>
+<text x="360" y="428" text-anchor="middle" font-size="13" fill="#4a4740">2029年度からは税率8%に戻り、支援金は本格導入へ</text>
+</svg>
