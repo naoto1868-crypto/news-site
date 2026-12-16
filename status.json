@@ -1,0 +1,16 @@
+{
+ "run_at": "2026-12-16T07:07:32+09:00",
+ "slot": "morning",
+ "result": "ok",
+ "new_articles": 29,
+ "counts": {
+  "front_page": 4,
+  "importance5": 0,
+  "importance4": 4,
+  "learning5": 3,
+  "must_tier": 5,
+  "deep_dive": 1,
+  "trend": 0
+ },
+ "notes": "記事29本を作成し点検をすべて通過。GitHub書き込みは承認タイムアウトで遅れたが、2026-12-16夕方に figures（12-15夜分1枚・12-16朝分2枚）→ archive → articles.json → status.json の順で反映完了。8媒体トップ確認: 朝日・共同・時事は確認、NHK・読売・日経・産経は部分確認、毎日は12/16朝トップ未確認。front_page 4本、topはG20閉幕、deep_diveは70〜74歳医療費窓口負担。trend新規0本（直近7日3本）。"
+}
