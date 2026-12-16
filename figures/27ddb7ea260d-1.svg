@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" text-anchor="middle" font-size="19" font-weight="bold" fill="#13294b">参院特別委の審議の順番</text>
+<rect x="40" y="90" width="190" height="90" rx="10" fill="#13294b"/>
+<text x="135.0" y="124" text-anchor="middle" font-size="15" fill="#fff">先に審議入り</text>
+<text x="135.0" y="148" text-anchor="middle" font-size="15" fill="#fff">企業・団体献金</text>
+<text x="135.0" y="172" text-anchor="middle" font-size="15" fill="#fff">規制強化法案</text>
+<rect x="265" y="90" width="190" height="90" rx="10" fill="#2f6b4f"/>
+<text x="360.0" y="124" text-anchor="middle" font-size="15" fill="#fff">質疑</text>
+<text x="360.0" y="148" text-anchor="middle" font-size="15" fill="#fff">関文科相ら出席</text>
+<text x="360.0" y="172" text-anchor="middle" font-size="15" fill="#fff">政治とカネ</text>
+<rect x="490" y="90" width="190" height="90" rx="10" fill="#4a4740"/>
+<text x="585.0" y="124" text-anchor="middle" font-size="15" fill="#fff">後回し</text>
+<text x="585.0" y="148" text-anchor="middle" font-size="15" fill="#fff">衆院定数削減</text>
+<text x="585.0" y="172" text-anchor="middle" font-size="15" fill="#fff">比例31議席減</text>
+<rect x="160" y="240" width="400" height="70" rx="10" fill="#a3261c"/>
+<text x="360.0" y="274" text-anchor="middle" font-size="15" fill="#fff">会期末は12月23日</text>
+<text x="360.0" y="298" text-anchor="middle" font-size="15" fill="#fff">採決までの日程が焦点</text>
+</svg>
