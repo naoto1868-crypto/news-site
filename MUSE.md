@@ -1,6 +1,6 @@
 # Muse 向け：金融ニュースの記事更新の指示書
 
-最終改訂：2026-12-15（第2版）。前の版から変わった点は末尾の「改訂の要点」を参照。
+最終改訂：2026-12-16（第2版・書き込み方法のみ改訂）。前の版から変わった点は末尾の「改訂の要点」を参照。
 
 金融ニュース（https://naoto1868-crypto.github.io/news-site/）の記事は、Muse が集めて書き、
 GitHub リポジトリ `naoto1868-crypto/news-site`（main ブランチ）に書き込む。書き込むと数分でサイトに反映される。
@@ -21,7 +21,7 @@ GitHub リポジトリ `naoto1868-crypto/news-site`（main ブランチ）に書
 4. **点数付け**：全記事に `importance` と `learning` を付け、**配分の上限**に収まっているか数える（→ 4章）。
 5. **執筆**：要約、本文、解説、必要なら図解を作る（→ 5〜7章）。
 6. **点検**：送る前に 10章のチェックをすべて通す。
-7. **書き込み**：figures → archive → articles.json → status.json の順に書き込む（→ 9章）。
+7. **書き込み**：figures、archive、articles.json、status.json を1回のコミットにまとめて書き込む（→ 9章）。
 8. **失敗したとき**：途中で失敗しても、`status.json` に失敗と理由を書いて終わる（→ 9章）。
 
 ---
@@ -262,24 +262,23 @@ GitHub リポジトリ `naoto1868-crypto/news-site`（main ブランチ）に書
 
 ---
 
-## 9. 書き込み方法（GitHub REST API の Contents API）
+## 9. 書き込み方法（1回分を1コミットにまとめる）
 
-**書き込む順番**：figures（図解）→ archive → articles.json → status.json。
-articles.json を最後近くにするのは、図解ファイルがないまま記事が表示されるのを防ぐため。
+**1回の更新分は、figures（図解）、archive、articles.json、status.json を
+まとめて1回のコミットで書き込む**（2026-12-16 本人の指示。書き込みのたびに
+本人の承認が要るため、承認を1回で済ませる）。月次振り返り `reviews/YYYY-MM.md`
+も同じコミットに含める。
 
-ファイル1つごとに：
-1. `GET https://api.github.com/repos/naoto1868-crypto/news-site/contents/<パス>` で今の内容と `sha` を取る（新規ファイルは 404 になるので sha なし）
-2. `PUT` 同じ URL に `{"message": "...", "content": "<UTF-8 を Base64 にしたもの>", "sha": "<1の sha。新規なら省略>", "branch": "main"}`
-3. `409` や `422` が返ったら1からやり直す（3回まで）
-4. `401` や `403` が返ったら、トークンの期限切れか権限不足。やり直さず、`status.json` に書けるなら `failed` と書き、本人に「GitHub のトークンを更新してほしい」と伝える
-
-archive は 1MB を超えると GET で中身が返らない。その場合は `GET .../git/blobs/<sha>` で読む。
+- 書き込む前に、GitHub main の head と書き換える各ファイルの現在の状態を確認する。
+  Claude 等が先に更新していたら上書きせず、差分を取り込んでから書き込む。
+- 点検（10章）をすべて通してから書き込む。`status.json` の `result` は、
+  書き込みが成功する前提の内容（通常は `"ok"`）で同じコミットに含める。
+- 書き込みが失敗したら、結果が不明なまま繰り返さず、まず GitHub の現在状態を確認する。
+  承認が得られなかった場合は無理に再試行せず、本人へ報告する。
 
 コミットメッセージの形：
-- `Add figure 2026-12-16 morning`
-- `Update archive 2026-12 (2026-12-16 morning)`
 - `Update articles 2026-12-16 morning (29 new)`
-- `Update status 2026-12-16 morning`
+- `Update articles 2026-12-16 evening (30 new)`
 
 ---
 
