@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<text x="360" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#13294b">安保3文書改定の調整の流れ</text>
+<rect x="40" y="70" width="190" height="70" rx="8" fill="#13294b"/>
+<text x="135" y="100" text-anchor="middle" font-size="14" fill="#ffffff">維新の要望</text>
+<text x="135" y="122" text-anchor="middle" font-size="13" fill="#ffffff">「持ち込ませず」現実的検討</text>
+<rect x="265" y="70" width="190" height="70" rx="8" fill="#2f6b4f"/>
+<text x="360" y="100" text-anchor="middle" font-size="14" fill="#ffffff">政府案</text>
+<text x="360" y="122" text-anchor="middle" font-size="13" fill="#ffffff">三原則は政策方針として堅持</text>
+<rect x="490" y="70" width="190" height="70" rx="8" fill="#13294b"/>
+<text x="585" y="100" text-anchor="middle" font-size="14" fill="#ffffff">折り合い</text>
+<text x="585" y="122" text-anchor="middle" font-size="13" fill="#ffffff">拡大抑止の現実的取り組み</text>
+<path d="M230 105 L260 105" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<path d="M455 105 L485 105" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="190" width="300" height="70" rx="8" fill="#ffffff" stroke="#a3261c" stroke-width="2"/>
+<text x="190" y="220" text-anchor="middle" font-size="14" fill="#a3261c">原子力潜水艦</text>
+<text x="190" y="242" text-anchor="middle" font-size="13" fill="#4a4740">検討の上、速やかに結論を得る</text>
+<rect x="380" y="190" width="300" height="70" rx="8" fill="#ffffff" stroke="#2f6b4f" stroke-width="2"/>
+<text x="530" y="220" text-anchor="middle" font-size="14" fill="#2f6b4f">中朝露の核動向項目を新設</text>
+<text x="530" y="242" text-anchor="middle" font-size="13" fill="#4a4740">日本周辺の核の脅威を明示</text>
+<rect x="150" y="310" width="180" height="56" rx="8" fill="#4a4740"/>
+<text x="240" y="344" text-anchor="middle" font-size="14" fill="#ffffff">12月17日 与党大筋合意へ</text>
+<rect x="390" y="310" width="180" height="56" rx="8" fill="#a3261c"/>
+<text x="480" y="344" text-anchor="middle" font-size="14" fill="#ffffff">12月18日 閣議決定目指す</text>
+<path d="M330 338 L385 338" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#4a4740"/></marker></defs>
+</svg>

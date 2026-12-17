@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="360" y="36" text-anchor="middle" font-size="19" font-weight="bold" fill="#13294b">曙ブレーキTOBの当事者関係</text>
+<rect x="30" y="90" width="190" height="80" rx="10" fill="#13294b"/>
+<text x="125" y="122" text-anchor="middle" font-size="15" fill="#ffffff">マザーサン（印）</text>
+<text x="125" y="146" text-anchor="middle" font-size="13" fill="#ffffff">オランダ子会社が買付者</text>
+<rect x="265" y="90" width="190" height="80" rx="10" fill="#2f6b4f"/>
+<text x="360" y="122" text-anchor="middle" font-size="15" fill="#ffffff">曙ブレーキ工業</text>
+<text x="360" y="146" text-anchor="middle" font-size="13" fill="#ffffff">賛同・価格妥当性は留保</text>
+<rect x="500" y="90" width="190" height="80" rx="10" fill="#4a4740"/>
+<text x="595" y="122" text-anchor="middle" font-size="15" fill="#ffffff">JISファンド</text>
+<text x="595" y="146" text-anchor="middle" font-size="13" fill="#ffffff">普通株50.75％＋優先株</text>
+<line x1="220" y1="115" x2="265" y2="115" stroke="#13294b" stroke-width="2" marker-end="url(#a)"/>
+<text x="242" y="105" text-anchor="middle" font-size="13" fill="#13294b">TOB</text>
+<line x1="500" y1="145" x2="455" y2="145" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<text x="477" y="135" text-anchor="middle" font-size="13" fill="#4a4740">応募契約</text>
+<rect x="165" y="220" width="390" height="56" rx="10" fill="#ffffff" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="244" text-anchor="middle" font-size="15" fill="#a3261c">持分全体の対価は総額300億円</text>
+<text x="360" y="266" text-anchor="middle" font-size="13" fill="#4a4740">普通株64円（前日終値101円）／優先株1株154万6218円</text>
+<text x="360" y="315" text-anchor="middle" font-size="14" fill="#13294b">一般株主の応募は想定せず・上場維持方針</text>
+<text x="360" y="342" text-anchor="middle" font-size="13" fill="#4a4740">開始は各国競争当局審査を経て2027年6月上旬めど</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#13294b"/></marker></defs>
+</svg>
