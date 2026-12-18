@@ -1,16 +1,16 @@
 {
- "run_at": "2026-12-18T07:10:00+09:00",
- "slot": "morning",
+ "run_at": "2026-12-18T19:10:00+09:00",
+ "slot": "evening",
  "result": "ok",
  "new_articles": 30,
  "counts": {
   "front_page": 6,
-  "importance5": 0,
+  "importance5": 2,
   "importance4": 6,
   "learning5": 3,
-  "must_tier": 7,
-  "deep_dive": 1,
+  "must_tier": 6,
+  "deep_dive": 0,
   "trend": 0
  },
- "notes": "記事30本（ニュース12・教養10・企業法務8）を作成し点検をすべて通過。front_page 6本、top・deep_diveは日銀の利上げ決定見通し、trend新規0本（直近7日trend 3本以下）。8媒体（NHK・読売・朝日・毎日・日経・産経・共同・時事）のトップ/主要記事を確認。ただし予算案とエプスタイン文書法は8媒体中、共同通信の配信のみ確認できたためfront_page_sourcesに他媒体（神戸新聞/Reuters）を併記。図解3枚（日銀の中立金利、2027年度予算案、かどや製油TOB）。"
+ "notes": "記事30本（ニュース12・教養10・企業法務8）を作成し点検をすべて通過。front_page 6本（日銀利上げ決定・安保3文書閣議決定・11月CPI・子どもSNS規制・与党税制改正大綱・スマホデータ起訴取り消し）、topは日銀の1.5%利上げ決定、deep_diveは夜のため0本、trend新規0本（直近7日trend 3本以下）。8媒体のトップ/主要記事を確認したが、読売新聞は検索で個別記事を確認できなかったためfront_page_sourcesに入れていない。図解3枚（日銀利上げの時系列、防衛費66.3兆円、曙ブレーキTOB相関図）。"
 }

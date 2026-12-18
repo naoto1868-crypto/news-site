@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="bold" fill="#13294b">2026年、年3回の利上げは37年ぶり</text>
+<text x="30" y="64" font-size="13" fill="#4a4740">政策金利の誘導目標：6月・9月・12月に0.25ポイントずつ引き上げ</text>
+<line x1="80" y1="180" x2="640" y2="180" stroke="#4a4740" stroke-width="3"/>
+<circle cx="130" cy="180" r="10" fill="#4a4740"/><text x="130" y="145" font-size="15" text-anchor="middle" fill="#13294b">2026年6月</text><text x="130" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#4a4740">1.25%へ</text>
+<circle cx="360" cy="180" r="10" fill="#2f6b4f"/><text x="360" y="145" font-size="15" text-anchor="middle" fill="#13294b">2026年9月</text><text x="360" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#2f6b4f">利上げ継続</text>
+<circle cx="590" cy="180" r="10" fill="#a3261c"/><text x="590" y="145" font-size="15" text-anchor="middle" fill="#13294b">2026年12月18日</text><text x="590" y="220" font-size="15" font-weight="bold" text-anchor="middle" fill="#a3261c">1.5%へ決定</text>
+<text x="30" y="275" font-size="13" fill="#4a4740">採決は賛成7・反対2。1.5%は1995年4月以来約31年ぶりの高水準。</text><text x="30" y="305" font-size="13" fill="#4a4740">植田総裁：緩和的な金融環境は維持、情勢に応じて引き続き利上げ。</text></svg>
