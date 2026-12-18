@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="bold" fill="#13294b">政策金利1.5%は到達点のどこか</text>
+<text x="30" y="64" font-size="13" fill="#4a4740">中立金利の推計レンジ（日銀推計 1.1〜2.5%）と現在の位置</text>
+<rect x="176" y="110" width="399" height="44" fill="#dbe5f0"/>
+<text x="375" y="138" font-size="14" text-anchor="middle" fill="#13294b">中立金利の推計 1.1〜2.5%</text>
+<line x1="90" y1="200" x2="660" y2="200" stroke="#4a4740" stroke-width="2"/>
+<line x1="218" y1="190" x2="218" y2="226" stroke="#4a4740" stroke-width="2"/><circle cx="218" cy="200" r="6" fill="#4a4740"/><text x="218" y="240" font-size="13" text-anchor="middle" fill="#4a4740">現在 1.25%</text>
+<line x1="290" y1="190" x2="290" y2="262" stroke="#a3261c" stroke-width="2"/><circle cx="290" cy="200" r="6" fill="#a3261c"/><text x="290" y="276" font-size="13" text-anchor="middle" fill="#a3261c">本日決定見通し 1.5%</text>
+<line x1="361" y1="190" x2="361" y2="226" stroke="#2f6b4f" stroke-width="2"/><circle cx="361" cy="200" r="6" fill="#2f6b4f"/><text x="361" y="240" font-size="13" text-anchor="middle" fill="#2f6b4f">市場が見る来年3月ごろ 1.75%</text>
+<line x1="432" y1="190" x2="432" y2="262" stroke="#13294b" stroke-width="2"/><circle cx="432" cy="200" r="6" fill="#13294b"/><text x="432" y="276" font-size="13" text-anchor="middle" fill="#13294b">田村委員の目安 2%前後</text>
+<text x="30" y="326" font-size="12" fill="#4a4740">昼ごろ決定公表 → 15:30 植田総裁会見。到達点への手がかりが焦点。</text></svg>
