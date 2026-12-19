@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" width="720" height="464" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#13294b">ルネサスによるAras買収の構図</text>
+<rect x="110" y="60" width="500" height="62" rx="8" fill="#fff" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="86" text-anchor="middle" font-size="14" fill="#13294b">ルネサスエレクトロニクス</text>
+<text x="360" y="106" text-anchor="middle" font-size="14" fill="#13294b">米国子会社を通じて取得</text>
+<path d="M360 122 L360 144" stroke="#4a4740" stroke-width="2"/><path d="M352 136 L360 146 L368 136" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="146" width="500" height="62" rx="8" fill="#fff" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="172" text-anchor="middle" font-size="14" fill="#13294b">Aras（PLM／デジタルスレッド基盤）</text>
+<text x="360" y="192" text-anchor="middle" font-size="14" fill="#13294b">2025年12月期売上高1億7,480万ドル</text>
+<path d="M360 208 L360 230" stroke="#4a4740" stroke-width="2"/><path d="M352 222 L360 232 L368 222" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="232" width="500" height="62" rx="8" fill="#fff" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="258" text-anchor="middle" font-size="14" fill="#13294b">GI Partners系（売り手）</text>
+<text x="360" y="278" text-anchor="middle" font-size="14" fill="#13294b">基本取得価額22億5,000万ドル</text>
+<path d="M360 294 L360 316" stroke="#4a4740" stroke-width="2"/><path d="M352 308 L360 318 L368 308" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="318" width="500" height="62" rx="8" fill="#fff" stroke="#4a4740" stroke-width="2"/>
+<text x="360" y="344" text-anchor="middle" font-size="14" fill="#13294b">各国当局の承認を条件に</text>
+<text x="360" y="364" text-anchor="middle" font-size="14" fill="#13294b">2027年上半期に完了予定</text>
+</svg>
