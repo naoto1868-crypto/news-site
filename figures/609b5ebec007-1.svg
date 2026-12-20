@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="17" font-weight="bold" fill="#13294b">ルネサス、米アラスを約3645億円で買収へ</text>
+<rect x="160" y="58" width="400" height="44" rx="8" fill="#fff" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="86" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="14" fill="#13294b">ルネサスエレクトロニクス</text>
+<line x1="360" y1="102" x2="360" y2="122" stroke="#4a4740" stroke-width="2"/><polygon points="354,116 366,116 360,124" fill="#4a4740"/>
+<rect x="160" y="122" width="400" height="44" rx="8" fill="#fff" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="150" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="14" fill="#13294b">米国完全子会社 Re-Alt</text>
+<line x1="360" y1="166" x2="360" y2="186" stroke="#4a4740" stroke-width="2"/><polygon points="354,180 366,180 360,188" fill="#4a4740"/>
+<rect x="160" y="186" width="400" height="44" rx="8" fill="#fff" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="214" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="14" fill="#13294b">売主 GI Ace Parent LP（GI Partners系ファンド）</text>
+<line x1="360" y1="230" x2="360" y2="250" stroke="#4a4740" stroke-width="2"/><polygon points="354,244 366,244 360,252" fill="#4a4740"/>
+<rect x="160" y="250" width="400" height="44" rx="8" fill="#fff" stroke="#4a4740" stroke-width="2"/>
+<text x="360" y="278" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="14" fill="#13294b">持株会社 GI Ace Intermediate</text>
+<line x1="360" y1="294" x2="360" y2="314" stroke="#4a4740" stroke-width="2"/><polygon points="354,308 366,308 360,316" fill="#4a4740"/>
+<rect x="160" y="314" width="400" height="44" rx="8" fill="#fff" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="342" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="14" fill="#13294b">Aras Corporation（米・PLM基盤）</text>
+</svg>
