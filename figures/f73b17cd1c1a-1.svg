@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" font-size="18" font-weight="bold" fill="#13294b" text-anchor="middle">Newsweek 対 OpenAI 集団訴訟の関係</text>
+<line x1="240" y1="150" x2="480" y2="150" stroke="#4a4740" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="142" font-size="13" fill="#a3261c" text-anchor="middle">著作権侵害を主張</text>
+<line x1="240" y1="280" x2="480" y2="180" stroke="#4a4740" stroke-width="2" marker-end="url(#ah)"/>
+<text x="360" y="222" font-size="13" fill="#a3261c" text-anchor="middle">救済を求める</text>
+<line x1="360" y1="250" x2="560" y2="190" stroke="#4a4740" stroke-width="2" marker-end="url(#ah)"/>
+<text x="460" y="212" font-size="13" fill="#a3261c" text-anchor="middle">クラス認定は未了</text>
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#4a4740"/></marker></defs>
+<rect x="40" y="120" width="200" height="74" rx="8" fill="#eef2f7" stroke="#13294b" stroke-width="2"/>
+<text x="140" y="152" font-size="14" fill="#13294b" text-anchor="middle">Newsweek</text>
+<text x="140" y="172" font-size="14" fill="#13294b" text-anchor="middle">（原告・クラス代表）</text>
+<rect x="40" y="250" width="200" height="74" rx="8" fill="#eef2f7" stroke="#13294b" stroke-width="2"/>
+<text x="140" y="282" font-size="14" fill="#13294b" text-anchor="middle">新聞・雑誌等の出版社</text>
+<text x="140" y="302" font-size="14" fill="#13294b" text-anchor="middle">（クラス）</text>
+<rect x="480" y="120" width="200" height="74" rx="8" fill="#eef2f7" stroke="#13294b" stroke-width="2"/>
+<text x="580" y="152" font-size="14" fill="#13294b" text-anchor="middle">OpenAI各社</text>
+<text x="580" y="172" font-size="14" fill="#13294b" text-anchor="middle">（被告）</text>
+<rect x="260" y="250" width="200" height="74" rx="8" fill="#eef2f7" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="282" font-size="14" fill="#13294b" text-anchor="middle">米ニューヨーク南部地区</text>
+<text x="360" y="302" font-size="14" fill="#13294b" text-anchor="middle">連邦地裁</text>
+</svg>

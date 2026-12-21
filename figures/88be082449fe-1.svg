@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="110" y="30" width="500" height="62" rx="8" fill="#13294b"/>
+<text x="360" y="57" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">TISI（買収側）</text>
+<text x="360" y="79" text-anchor="middle" font-size="13" fill="#fff">インテリジェント ウェイブを約800億円で買収へ</text>
+<path d="M360 92 L360 112" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="116" width="500" height="62" rx="8" fill="#2f6b4f"/>
+<text x="360" y="143" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">インテリジェント ウェイブ</text>
+<text x="360" y="165" text-anchor="middle" font-size="13" fill="#fff">親会社と一般株主で買収価格が異なる</text>
+<path d="M360 178 L360 198" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="202" width="500" height="62" rx="8" fill="#a3261c"/>
+<text x="360" y="229" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">大日本印刷（親会社）</text>
+<text x="360" y="251" text-anchor="middle" font-size="13" fill="#fff">親会社としての立場が価格差の背景</text>
+<path d="M360 264 L360 284" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="288" width="500" height="62" rx="8" fill="#4a4740"/>
+<text x="360" y="315" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">一般株主</text>
+<text x="360" y="337" text-anchor="middle" font-size="13" fill="#fff">TOB価格の公正さが焦点</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4a4740"/></marker></defs></svg>
