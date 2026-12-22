@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370"><rect width="100%" height="100%" fill="#fff"/><g font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b"><text x="30" y="38" font-size="19" font-weight="bold">買収提案の関係図</text>
+<rect x="40" y="90" width="170" height="70" fill="#13294b"/><text x="75" y="132" fill="#fff">JT</text>
+<rect x="40" y="210" width="170" height="70" fill="#2f6b4f"/><text x="60" y="252" fill="#fff">米アルトリア</text>
+<rect x="430" y="150" width="240" height="80" fill="#fff" stroke="#a3261c" stroke-width="3"/><text x="460" y="185">インペリアル・ブランズ</text><text x="480" y="212" fill="#a3261c">取締役会が全会一致で拒否</text>
+<line x1="210" y1="125" x2="430" y2="180" stroke="#13294b" stroke-width="2"/><line x1="210" y1="245" x2="430" y2="200" stroke="#2f6b4f" stroke-width="2"/>
+<text x="225" y="140">共同提案 1株38.50ポンド</text><text x="225" y="255">総額約290億ポンド</text>
+<text x="30" y="330">期限：12月24日17時までに正式提案か断念かを表明（英国買収規則）</text></g></svg>
