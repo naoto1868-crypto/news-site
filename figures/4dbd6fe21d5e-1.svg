@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="36" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="17" font-weight="bold" fill="#13294b">金融規制見直しの進め方</text>
+<rect x="110" y="58" width="500" height="44" rx="8" fill="#f4f6f8" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="86" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b">現行：銀証間の情報共有を制限</text>
+<path d="M360 102 L360 118" stroke="#4a4740" stroke-width="2"/><path d="M352 110 L360 120 L368 110" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="120" width="500" height="44" rx="8" fill="#f4f6f8" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="148" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b">検討：業務範囲の拡大</text>
+<path d="M360 164 L360 180" stroke="#4a4740" stroke-width="2"/><path d="M352 172 L360 182 L368 172" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="182" width="500" height="44" rx="8" fill="#f4f6f8" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="210" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b">研究会：2027年1月設置</text>
+<path d="M360 226 L360 242" stroke="#4a4740" stroke-width="2"/><path d="M352 234 L360 244 L368 234" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="244" width="500" height="44" rx="8" fill="#f4f6f8" stroke="#4a4740" stroke-width="2"/>
+<text x="360" y="272" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b">報告書：夏ごろ</text>
+<path d="M360 288 L360 304" stroke="#4a4740" stroke-width="2"/><path d="M352 296 L360 306 L368 296" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="110" y="306" width="500" height="44" rx="8" fill="#f4f6f8" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="334" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#13294b">法改正：最短2028年通常国会</text>
+</svg>
