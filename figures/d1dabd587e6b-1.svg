@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#13294b">クリスマス停戦の経過</text>
+<rect x="60" y="56" width="600" height="44" rx="8" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="84" font-size="15" text-anchor="middle" fill="#13294b">12月24日 48時間のクリスマス停戦が開始</text>
+<path d="M360 100 L360 118" stroke="#4a4740" stroke-width="2"/><path d="M352 110 L360 120 L368 110" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="60" y="120" width="600" height="44" rx="8" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="148" font-size="15" text-anchor="middle" fill="#13294b">12月26日朝 停戦終了、違反主張は双方で1万3000件超</text>
+<path d="M360 164 L360 182" stroke="#4a4740" stroke-width="2"/><path d="M352 174 L360 184 L368 174" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="60" y="184" width="600" height="44" rx="8" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="212" font-size="15" text-anchor="middle" fill="#13294b">終了直後 キーウへ弾道ミサイル攻撃</text>
+<path d="M360 228 L360 246" stroke="#4a4740" stroke-width="2"/><path d="M352 238 L360 248 L368 238" fill="none" stroke="#4a4740" stroke-width="2"/>
+<rect x="60" y="248" width="600" height="44" rx="8" fill="none" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="276" font-size="15" text-anchor="middle" fill="#13294b">次回 年末年始と1月6〜8日に各48時間の停戦予定</text>
+</svg>
