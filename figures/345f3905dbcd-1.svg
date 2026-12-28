@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#13294b">大雪による交通への影響</text>
+<text x="24" y="74" font-size="14" fill="#13294b">新千歳空港 12/26</text>
+<rect x="230" y="56" width="466" height="24" rx="4" fill="none" stroke="#13294b" stroke-width="2"/>
+<text x="242" y="74" font-size="14" fill="#13294b">162便欠航・約3,900人が一夜</text>
+<text x="24" y="130" font-size="14" fill="#13294b">JR北海道 12/26</text>
+<rect x="230" y="112" width="466" height="24" rx="4" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+<text x="242" y="130" font-size="14" fill="#13294b">568本運休・約14.6万人影響</text>
+<text x="24" y="186" font-size="14" fill="#13294b">JR北海道 12/27</text>
+<rect x="230" y="168" width="466" height="24" rx="4" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="242" y="186" font-size="14" fill="#13294b">223本運休・約3.2万人影響</text>
+<text x="24" y="242" font-size="14" fill="#13294b">航空 12/27</text>
+<rect x="230" y="224" width="466" height="24" rx="4" fill="none" stroke="#4a4740" stroke-width="2"/>
+<text x="242" y="242" font-size="14" fill="#13294b">ANA・JAL計76便欠航</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#13294b">企業結合審査ガイドライン改定の要点</text>
+<text x="24" y="74" font-size="14" fill="#13294b">評価対象</text>
+<rect x="230" y="56" width="466" height="24" rx="4" fill="none" stroke="#13294b" stroke-width="2"/>
+<text x="242" y="74" font-size="14" fill="#13294b">価格以外の要素も明記</text>
+<text x="24" y="130" font-size="14" fill="#13294b">比較の基準</text>
+<rect x="230" y="112" width="466" height="24" rx="4" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+<text x="242" y="130" font-size="14" fill="#13294b">結合しなかった場合と比較</text>
+<text x="24" y="186" font-size="14" fill="#13294b">輸入圧力</text>
+<rect x="230" y="168" width="466" height="24" rx="4" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="242" y="186" font-size="14" fill="#13294b">国内シェア100％でも容認し得る</text>
+<text x="24" y="242" font-size="14" fill="#13294b">時間軸</text>
+<rect x="230" y="224" width="466" height="24" rx="4" fill="none" stroke="#4a4740" stroke-width="2"/>
+<text x="242" y="242" font-size="14" fill="#13294b">産業特性に応じ2年超も考慮</text>
+</svg>
