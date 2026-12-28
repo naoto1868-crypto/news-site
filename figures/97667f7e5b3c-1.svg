@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="19" font-weight="bold" fill="#13294b">鹿島による不動テトラTOB</text>
+<rect x="24" y="60" width="208" height="84" rx="10" fill="#f4f6f8" stroke="#13294b" stroke-width="2"/>
+<text x="128" y="90" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" font-weight="bold" fill="#13294b">鹿島建設</text>
+<text x="128" y="132" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="13" fill="#4a4740">買付者・約70.6%予定</text>
+<text x="244" y="108" font-size="18" fill="#4a4740">→</text>
+<rect x="256" y="60" width="208" height="84" rx="10" fill="#f4f6f8" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="90" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" font-weight="bold" fill="#2f6b4f">不動テトラ</text>
+<text x="360" y="132" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="13" fill="#4a4740">1株5,800円でTOB</text>
+<text x="476" y="108" font-size="18" fill="#4a4740">→</text>
+<rect x="488" y="60" width="208" height="84" rx="10" fill="#f4f6f8" stroke="#a3261c" stroke-width="2"/>
+<text x="592" y="90" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" font-weight="bold" fill="#a3261c">エフィッシモ</text>
+<text x="592" y="132" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="13" fill="#4a4740">29.41%・不応募で残留</text>
+<rect x="24" y="170" width="208" height="84" rx="10" fill="#f4f6f8" stroke="#4a4740" stroke-width="2"/>
+<text x="128" y="200" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" font-weight="bold" fill="#4a4740">株式併合</text>
+<text x="128" y="242" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="13" fill="#4a4740">スクイーズアウト予定</text>
+<text x="244" y="218" font-size="18" fill="#4a4740">→</text>
+<rect x="256" y="170" width="208" height="84" rx="10" fill="#f4f6f8" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="200" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" font-weight="bold" fill="#13294b">完全子会社化</text>
+<text x="360" y="242" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="13" fill="#4a4740">将来的に目指す</text>
+</svg>
