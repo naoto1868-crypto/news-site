@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#13294b">小学館不正アクセスの概要</text>
+<text x="24" y="74" font-size="14" fill="#13294b">漏えいの可能性</text>
+<rect x="230" y="56" width="466" height="24" rx="4" fill="none" stroke="#13294b" stroke-width="2"/>
+<text x="242" y="74" font-size="14" fill="#13294b">約228万人分（推計）</text>
+<text x="24" y="130" font-size="14" fill="#13294b">確認</text>
+<rect x="230" y="112" width="466" height="24" rx="4" fill="none" stroke="#2f6b4f" stroke-width="2"/>
+<text x="242" y="130" font-size="14" fill="#13294b">12月25日に不審なアクセスを確認</text>
+<text x="24" y="186" font-size="14" fill="#13294b">侵入経路</text>
+<rect x="230" y="168" width="466" height="24" rx="4" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="242" y="186" font-size="14" fill="#13294b">管理者の認証情報を不正取得</text>
+<text x="24" y="242" font-size="14" fill="#13294b">クレジットカード情報</text>
+<rect x="230" y="224" width="466" height="24" rx="4" fill="none" stroke="#4a4740" stroke-width="2"/>
+<text x="242" y="242" font-size="14" fill="#13294b">漏えいなしと発表</text>
+</svg>

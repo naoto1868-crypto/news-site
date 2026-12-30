@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#13294b">イトーヨーカ堂の中国事業</text>
+<text x="24" y="74" font-size="14" fill="#13294b">譲渡する株式</text>
+<rect x="230" y="56" width="387" height="24" rx="4" fill="#13294b"/>
+<text x="625" y="74" font-size="14" fill="#13294b">90％（中国企業へ）</text>
+<text x="24" y="130" font-size="14" fill="#13294b">残る保有比率</text>
+<rect x="230" y="112" width="43" height="24" rx="4" fill="#2f6b4f"/>
+<text x="281" y="130" font-size="14" fill="#13294b">10％</text>
+<text x="24" y="186" font-size="14" fill="#13294b">店舗</text>
+<rect x="230" y="168" width="466" height="24" rx="4" fill="none" stroke="#a3261c" stroke-width="2"/>
+<text x="242" y="186" font-size="14" fill="#13294b">成都など6店舗は営業継続</text>
+<text x="24" y="242" font-size="14" fill="#13294b">中国事業開始</text>
+<rect x="230" y="224" width="466" height="24" rx="4" fill="none" stroke="#4a4740" stroke-width="2"/>
+<text x="242" y="242" font-size="14" fill="#13294b">1997年</text>
+</svg>
