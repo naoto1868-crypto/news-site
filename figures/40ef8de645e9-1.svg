@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 422" width="720" height="422">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="360" y="42" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="20" font-weight="bold" fill="#13294b">米キューバ情勢の流れ</text>
+<rect x="110" y="70" width="500" height="56" rx="10" fill="#f4f6f8" stroke="#13294b" stroke-width="2"/>
+<text x="360" y="94" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#222">米国がキューバ軍事施設を攻撃</text>
+<path d="M360 126 L360 144" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="148" width="500" height="56" rx="10" fill="#f4f6f8" stroke="#2f6b4f" stroke-width="2"/>
+<text x="360" y="172" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#222">国連安保理が緊急会合、国際法違反の指摘</text>
+<path d="M360 204 L360 222" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="226" width="500" height="56" rx="10" fill="#f4f6f8" stroke="#a3261c" stroke-width="2"/>
+<text x="360" y="250" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#222">ルビオ国務長官がキューバ側と接触</text>
+<path d="M360 282 L360 300" stroke="#4a4740" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="304" width="500" height="56" rx="10" fill="#f4f6f8" stroke="#4a4740" stroke-width="2"/>
+<text x="360" y="328" text-anchor="middle" font-family="Hiragino Sans, Noto Sans JP, sans-serif" font-size="15" fill="#222">追加攻撃の警告と対話の行方が焦点</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4a4740"/></marker></defs></svg>
